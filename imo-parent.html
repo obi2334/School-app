@@ -1,0 +1,477 @@
+<title>Imo Parent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: slim top bar with role switch, scrollable tab strip, one content column that opens into card grids. Palette: school-chalk green on a pale green-grey ground, highlighter yellow as the only warm note. */
+:root{
+  --bg:#f3f6f1; --surface:#ffffff; --surface2:#eaf0e8; --ink:#13241b; --muted:#53655a; --line:#d6dfd3;
+  --brand:#0e6b43; --brand-ink:#ffffff; --brand-soft:#d9eee1;
+  --hl1:#ffe066; --hl2:#a8e6bf; --hl3:#ffc2d1;
+  --good:#1a7a43; --good-bg:#dcf1e4; --warn:#8f5f00; --warn-bg:#faedc9; --bad:#b4351a; --bad-bg:#fadfd6;
+  --font-display:'Space Grotesk',system-ui,sans-serif; --font-body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1612; --surface:#16211a; --surface2:#1d2b22; --ink:#e7efe9; --muted:#9bb0a2; --line:#2a3b30;
+  --brand:#46d393; --brand-ink:#06241a; --brand-soft:#173a2b;
+  --hl1:#7a6a14; --hl2:#1f5a3a; --hl3:#6b2a3e;
+  --good:#4cc884; --good-bg:#15301f; --warn:#e0b34a; --warn-bg:#3a2f10; --bad:#ef8a68; --bad-bg:#3b1f15; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1612; --surface:#16211a; --surface2:#1d2b22; --ink:#e7efe9; --muted:#9bb0a2; --line:#2a3b30;
+  --brand:#46d393; --brand-ink:#06241a; --brand-soft:#173a2b;
+  --hl1:#7a6a14; --hl2:#1f5a3a; --hl3:#6b2a3e;
+  --good:#4cc884; --good-bg:#15301f; --warn:#e0b34a; --warn-bg:#3a2f10; --bad:#ef8a68; --bad-bg:#3b1f15; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 28px}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:1.35rem} h3{font-size:1.05rem} h4{font-size:.95rem}
+p{margin:0 0 .6em} small,.muted{color:var(--muted)} small{font-size:.8rem}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{max-width:1040px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;gap:10px;align-items:center;min-width:0}
+.brand b{font-family:var(--font-display);font-size:1.25rem;display:block;line-height:1.1}
+.brand small{display:block}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:1.3rem}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:7px 14px;cursor:pointer;color:var(--muted);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.tab{flex:none;border:1px solid transparent;background:none;border-radius:8px;padding:7px 12px;cursor:pointer;color:var(--muted);font-weight:500;white-space:nowrap}
+.tab:hover{background:var(--surface2)}
+.tab[aria-current=page]{background:var(--brand-soft);color:var(--brand);border-color:var(--brand)}
+main{padding-top:18px;display:flex;flex-direction:column;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.sp{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.grid.sm{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card.flat{background:var(--surface2);border-color:transparent}
+.card h3{margin-bottom:10px}
+.stack{display:flex;flex-direction:column;gap:10px;min-width:0}
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);min-width:0}
+.item:first-child{border-top:0;padding-top:0}
+.item>div{min-width:0}
+.item b{display:block;overflow-wrap:anywhere}
+.btn{border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);border-radius:9px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn:hover{filter:brightness(1.07)}
+.btn.sec{background:var(--surface);color:var(--brand)}
+.btn.ghost{background:none;color:var(--muted);border-color:var(--line)}
+.btn.sm{padding:5px 10px;font-size:.85rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+input[type=text],input[type=date],input[type=search],select,textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-size:.85rem;font-weight:500;margin-bottom:4px}
+.field{margin-bottom:10px}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:600;background:var(--surface2);color:var(--muted);white-space:nowrap}
+.pill.good{background:var(--good-bg);color:var(--good)} .pill.warn{background:var(--warn-bg);color:var(--warn)} .pill.bad{background:var(--bad-bg);color:var(--bad)} .pill.brand{background:var(--brand-soft);color:var(--brand)}
+.bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--good)}
+.bar.warn i{background:var(--warn)} .bar.bad i{background:var(--bad)}
+.stat{font-family:var(--font-display);font-size:1.7rem;font-weight:700;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 12px;cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.scroll{overflow-x:auto}
+.days{display:flex;gap:4px;flex-wrap:wrap}
+.day{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:.72rem;font-weight:600;background:var(--surface2);color:var(--muted)}
+.day.p{background:var(--good-bg);color:var(--good)} .day.a{background:var(--bad-bg);color:var(--bad)}
+.callout{border-left:4px solid var(--warn);background:var(--warn-bg);padding:10px 14px;border-radius:0 9px 9px 0}
+.callout.good{border-color:var(--good);background:var(--good-bg)}
+.note-text{font-size:1.05rem;line-height:1.85;max-width:65ch}
+.snt{cursor:pointer;border-radius:4px;padding:1px 0}
+.snt:hover{background:var(--surface2)}
+.snt.h1{background:var(--hl1)} .snt.h2{background:var(--hl2)} .snt.h3{background:var(--hl3)}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{border-color:var(--ink)}
+canvas.pad{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;touch-action:none;display:block;cursor:crosshair}
+.chat{display:flex;flex-direction:column;gap:12px;max-height:560px;overflow-y:auto;padding-right:4px}
+.msg{max-width:92%;padding:10px 14px;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--brand);color:var(--brand-ink)}
+.msg.bot{align-self:flex-start;background:var(--surface2)}
+.msg svg{max-width:100%;height:auto;display:block;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 12px;margin-top:6px;cursor:pointer}
+.opt:hover{border-color:var(--brand)}
+.opt.ok{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.flash{min-height:190px;display:grid;place-items:center;text-align:center;border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--surface);cursor:pointer}
+.flash .t{font-family:var(--font-display);font-size:1.5rem;overflow-wrap:anywhere}
+.boxes{display:flex;gap:6px}
+.boxes span{flex:1;text-align:center;background:var(--surface2);border-radius:8px;padding:6px 2px;font-size:.8rem}
+.boxes b{display:block;font-size:1.15rem;font-family:var(--font-display)}
+.medal{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;background:var(--hl1);color:#3b2f00;border:3px solid #c9a400;flex:none}
+.medal.lock{background:var(--surface2);color:var(--muted);border-color:var(--line)}
+.modal{position:fixed;inset:0;background:rgba(5,15,10,.6);display:grid;place-items:center;padding:16px;z-index:50;overflow-y:auto}
+.modal[hidden]{display:none}
+.sheet{background:var(--surface);border-radius:14px;max-width:640px;width:100%;padding:20px;max-height:92vh;overflow-y:auto}
+.cert{border:6px double var(--brand);padding:28px 18px;text-align:center;background:var(--surface);border-radius:6px}
+.cert h2{font-size:1.6rem;color:var(--brand)} .cert .nm{font-family:var(--font-display);font-size:1.7rem;margin:10px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;max-width:92vw;font-weight:500}
+.toast[hidden]{display:none}
+#offline-banner{background:var(--warn-bg);color:var(--warn);padding:8px 14px;border-radius:9px;margin-top:10px;font-weight:500}
+.fbar{width:100%;max-width:260px;height:auto;display:block}
+.qr{background:#fff;padding:10px;border-radius:8px;display:inline-block}
+.foot{margin-top:22px;text-align:center;color:var(--muted);font-size:.8rem}
+.mono{font-variant-numeric:tabular-nums}
+.login{max-width:420px;margin:6vh auto 0}.login .card{padding:24px}.pin{letter-spacing:.25em}
+input[type=password]{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div id="app">
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">I</span><div><b>Imo</b><small id="brandsub">Parent app · Greenfield College (sample school)</small></div></div>
+    <div class="ctrl">
+      <span id="whoami" class="muted"></span>
+      <button class="btn sec sm" id="netbtn" data-act="net" hidden></button>
+      <button class="btn ghost sm" id="acctbtn" data-act="acct" hidden>Account</button>
+    </div>
+  </header>
+  <div id="offline-banner" hidden></div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <main id="main"></main>
+  <p class="foot">Prototype with sample data. Your progress is saved in this browser only.</p>
+</div>
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+'use strict';
+const ROLE='parent';
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+const fmtDate=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const pill=(t,c='')=>`<span class="pill ${c}">${esc(t)}</span>`;
+const lvl=p=>p>=70?'good':p>=50?'warn':'bad';
+const bar=p=>`<div class="bar ${p>=70?'':p>=50?'warn':'bad'}" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${clamp(p,0,100)}%"></i></div>`;
+const todayD=new Date(); const TODAY=iso(todayD);
+
+/* ---------- curriculum ---------- */
+const SUBJECTS={Mathematics:['fractions','linear','quad'],Biology:['photo','cell'],Physics:['newton','elec'],Chemistry:['acids'],English:['tenses'],History:['history']};
+const TOPICS={fractions:{n:'Fractions',s:'Mathematics'},linear:{n:'Linear equations',s:'Mathematics'},quad:{n:'Quadratic equations',s:'Mathematics'},photo:{n:'Photosynthesis',s:'Biology'},cell:{n:'Cell structure',s:'Biology'},newton:{n:"Newton's laws",s:'Physics'},elec:{n:'Electricity',s:'Physics'},acids:{n:'Acids and bases',s:'Chemistry'},tenses:{n:'Tenses',s:'English'},history:{n:'Nigerian history',s:'History'}};
+const GRADE=p=>p>=75?'A1':p>=70?'B2':p>=65?'B3':p>=60?'C4':p>=55?'C5':p>=50?'C6':p>=45?'D7':p>=40?'E8':'F9';
+
+const QB=[
+ {s:'Mathematics',t:'fractions',ty:'mcq',q:'What is 1/2 + 1/3?',o:['5/6','2/5','2/6','1/6'],a:0,e:'Use a common denominator of 6: 3/6 + 2/6 = 5/6.'},
+ {s:'Mathematics',t:'fractions',ty:'gap',q:'3/4 of 20 is ___.',a:['15'],e:'20 ÷ 4 = 5, then 5 × 3 = 15.'},
+ {s:'Mathematics',t:'fractions',ty:'short',q:'Explain how to add fractions that have different denominators.',k:['common denominator','same denominator','lcm','lowest common multiple'],e:'Find a common denominator, convert each fraction, then add the numerators.'},
+ {s:'Mathematics',t:'linear',ty:'mcq',q:'Solve 2x + 6 = 14.',o:['x = 4','x = 10','x = 7','x = 3'],a:0,e:'Subtract 6 from both sides: 2x = 8, so x = 4.'},
+ {s:'Mathematics',t:'linear',ty:'gap',q:'If 3x = 21, then x = ___.',a:['7'],e:'Divide both sides by 3.'},
+ {s:'Mathematics',t:'linear',ty:'short',q:'What is the first step in solving 5x − 3 = 12?',k:['add 3','+3','add three','both sides'],e:'Add 3 to both sides to get 5x = 15.'},
+ {s:'Mathematics',t:'quad',ty:'mcq',q:'What are the roots of x² − 5x + 6 = 0?',o:['2 and 3','−2 and −3','1 and 6','5 and 1'],a:0,e:'(x − 2)(x − 3) = 0, so x = 2 or x = 3.'},
+ {s:'Mathematics',t:'gen',ty:'mcq',q:'Find 20% of 150.',o:['15','30','20','45'],a:1,e:'20% = 0.2, and 0.2 × 150 = 30.'},
+ {s:'Mathematics',t:'gen',ty:'mcq',q:'Simplify 2³ × 2².',o:['2⁶','4⁵','2⁵','4⁶'],a:2,e:'Add the powers when the base is the same: 2^(3+2) = 2⁵.'},
+ {s:'Biology',t:'photo',ty:'mcq',q:'Which gas do plants absorb during photosynthesis?',o:['Oxygen','Carbon dioxide','Nitrogen','Hydrogen'],a:1,e:'Plants take in carbon dioxide through the stomata.'},
+ {s:'Biology',t:'photo',ty:'gap',q:'The green pigment in leaves is called ___.',a:['chlorophyll'],e:'Chlorophyll absorbs light energy.'},
+ {s:'Biology',t:'photo',ty:'short',q:'State two raw materials needed for photosynthesis.',k:['water','carbon dioxide','co2'],need:2,e:'Carbon dioxide and water.'},
+ {s:'Biology',t:'cell',ty:'mcq',q:'Which organelle is the site of respiration in a cell?',o:['Nucleus','Mitochondrion','Ribosome','Vacuole'],a:1,e:'Mitochondria release energy from glucose.'},
+ {s:'Biology',t:'gen',ty:'mcq',q:'Which part of the cell contains genetic material?',o:['Cell wall','Cytoplasm','Nucleus','Vacuole'],a:2,e:'The nucleus holds the chromosomes.'},
+ {s:'Physics',t:'newton',ty:'mcq',q:'What is the SI unit of force?',o:['Joule','Watt','Newton','Pascal'],a:2,e:'Force is measured in newtons (N).'},
+ {s:'Physics',t:'newton',ty:'gap',q:'F = m × ___.',a:['a','acceleration'],e:'Newton’s second law: force = mass × acceleration.'},
+ {s:'Physics',t:'elec',ty:'mcq',q:'Which equation is Ohm’s law?',o:['V = IR','P = IV','I = VR','R = VI'],a:0,e:'Voltage equals current times resistance.'},
+ {s:'Physics',t:'gen',ty:'mcq',q:'Speed is distance divided by what?',o:['Mass','Time','Force','Area'],a:1,e:'Speed = distance ÷ time.'},
+ {s:'Chemistry',t:'acids',ty:'mcq',q:'What is the pH of a neutral solution?',o:['0','7','14','10'],a:1,e:'pH 7 is neutral; below 7 is acidic and above 7 is alkaline.'},
+ {s:'Chemistry',t:'acids',ty:'gap',q:'Blue litmus paper turns red in an ___ solution.',a:['acid','acidic'],e:'Acids turn blue litmus red.'},
+ {s:'Chemistry',t:'gen',ty:'mcq',q:'What is the chemical symbol for sodium?',o:['S','So','Na','Sd'],a:2,e:'Na comes from the Latin name natrium.'},
+ {s:'English',t:'tenses',ty:'mcq',q:'Choose the correct word: She ___ to school yesterday.',o:['go','goes','went','gone'],a:2,e:'“Yesterday” needs the simple past: went.'},
+ {s:'English',t:'tenses',ty:'gap',q:'The past tense of “bring” is ___.',a:['brought'],e:'Bring, brought, brought.'},
+ {s:'English',t:'gen',ty:'mcq',q:'Choose the word opposite in meaning to “scarce”.',o:['Rare','Abundant','Tiny','Costly'],a:1,e:'Scarce means not enough; abundant means plenty.'},
+ {s:'English',t:'gen',ty:'mcq',q:'Which of these is an abstract noun?',o:['Table','Lagos','Honesty','Teacher'],a:2,e:'Honesty is a quality, not something you can touch.'},
+ {s:'History',t:'history',ty:'mcq',q:'In which year did Nigeria become independent?',o:['1957','1960','1963','1966'],a:1,e:'Nigeria became independent on 1 October 1960.'},
+ {s:'History',t:'history',ty:'mcq',q:'In which year did Nigeria become a republic?',o:['1960','1963','1966','1979'],a:1,e:'Nigeria became a republic in 1963.'}
+];
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9/.²]/g,'');
+function grade(it,ans){
+  if(ans===null||ans===undefined||ans==='')return false;
+  if(it.ty==='mcq')return Number(ans)===it.a;
+  if(it.ty==='gap')return it.a.some(x=>norm(x)===norm(ans));
+  const t=String(ans).toLowerCase();return it.k.filter(k=>t.includes(k)).length>=(it.need||1);
+}
+
+/* ---------- class data (sample) ---------- */
+const NAMES=['Chidera Okafor','Adaeze Nwosu','Tunde Bakare','Amina Yusuf','Emeka Obi','Funke Adeyemi','Ibrahim Musa','Ngozi Eze','Seyi Ogunleye','Blessing Udoh','Chukwuma Nnaji','Zainab Lawal','Oluwaseun Ajayi','Kelechi Okeke','Halima Bello','David Etim','Ifeoma Ani','Segun Fashola','Maryam Sani','Uche Okonkwo','Titilayo Balogun','Ebuka Madu','Rukayat Salami','Joseph Effiong'];
+const R=rng(2026);
+const MEAN={fractions:55,linear:38,quad:45,photo:68,cell:72,newton:58,elec:52,acids:62,tenses:70,history:66};
+const CLASS=NAMES.map((n,i)=>{
+  const sc={};Object.keys(MEAN).forEach(k=>sc[k]=clamp(Math.round(MEAN[k]+(R()-0.5)*44),8,98));
+  const p=i===7?0.6:i===11?0.7:i===3?0.78:0.93;
+  return{id:'SS2-'+String(i+1).padStart(3,'0'),name:n,sc,att:Array.from({length:10},()=>R()<p),pts:Math.round(300+R()*1300)};
+});
+const GKEY=rng(77);
+const EXAM_KEY=[2,0,3,1,2,0];
+const EXAM_Q=['Unit of force','Roots of x² − 5x + 6','Plant pigment','Acids turn litmus','Past tense of go','Year of independence'];
+CLASS.forEach(c=>{c.ex=EXAM_KEY.map(k=>GKEY()<0.62?k:(k+1+Math.floor(GKEY()*3))%4);});
+
+/* ---------- content ---------- */
+const SCHEDULE=[
+  {time:'08:00',subj:'Mathematics',topic:'Solving linear equations',room:'Room 4',tab:'learn'},
+  {time:'09:20',subj:'Biology',topic:'Photosynthesis: raw materials and products',room:'Lab 1',tab:'notes'},
+  {time:'11:00',subj:'English',topic:'Tenses and sentence structure',room:'Room 2',tab:'quiz'},
+  {time:'12:30',subj:'Physics',topic:'Force and acceleration',room:'Lab 2',tab:'tutor'}
+];
+const HW=[
+  {id:'h1',subj:'Mathematics',title:'Fractions worksheet, Exercise 4B',due:1},
+  {id:'h2',subj:'Biology',title:'Label and colour the leaf cross-section',due:2},
+  {id:'h3',subj:'English',title:'Essay: “A day in my community”',due:4},
+  {id:'h4',subj:'Physics',title:'Newton’s laws problems 1 to 8',due:6}
+];
+const TESTS=[
+  {subj:'Mathematics',title:'Algebra test',due:3,topics:['linear','fractions']},
+  {subj:'Biology',title:'Plant nutrition test',due:8,topics:['photo','cell']},
+  {subj:'Physics',title:'Mechanics test',due:12,topics:['newton','elec']}
+];
+const NOTES=[
+  {t:'What is photosynthesis?',s:['Photosynthesis is the process by which green plants make their own food.','It takes place mainly in the leaves, inside structures called chloroplasts.','Chloroplasts contain chlorophyll, the green pigment that absorbs sunlight.','Plants are called producers because they make food for other living things.']},
+  {t:'Raw materials and products',s:['The raw materials are carbon dioxide from the air and water from the soil.','Light energy from the sun powers the reaction.','The products are glucose, which is a sugar, and oxygen gas.','Oxygen leaves the leaf through tiny pores called stomata.','Word equation: carbon dioxide + water → glucose + oxygen, in the presence of light and chlorophyll.']},
+  {t:'Factors affecting the rate',s:['Light intensity: more light increases the rate until another factor becomes limiting.','Carbon dioxide concentration: a higher concentration increases the rate up to a point.','Temperature: enzymes work best at about 25 to 35 degrees Celsius and are damaged by high heat.','Water supply: a shortage causes the stomata to close and slows photosynthesis.']}
+];
+const LIB=[
+  {id:'l1',type:'Textbook',title:'Mathematics for SS2 (sample textbook)',mb:42,blurb:'Chapters on algebra, fractions, quadratics and statistics with worked examples.'},
+  {id:'l2',type:'Textbook',title:'Biology for SS2 (sample textbook)',mb:55,blurb:'Plant nutrition, cell structure, ecology and genetics.'},
+  {id:'l3',type:'Textbook',title:'Physics for SS2 (sample textbook)',mb:48,blurb:'Motion, forces, energy, electricity and waves.'},
+  {id:'l4',type:'Video',title:'Photosynthesis explained (12 min)',mb:85,blurb:'Animated walk through the leaf, with a labelled diagram.'},
+  {id:'l5',type:'Video',title:'Solving linear equations (9 min)',mb:64,blurb:'Four worked examples, from one-step to two-step equations.'},
+  {id:'l6',type:'Video',title:'Setting up a titration (7 min)',mb:52,blurb:'Practical demonstration for the chemistry lab.'},
+  {id:'l7',type:'Storybook',title:'Folktales of the Forest (sample storybook)',mb:12,blurb:'Short illustrated tales for reading practice.'},
+  {id:'l8',type:'Storybook',title:'The Market Day Mystery (sample storybook)',mb:9,blurb:'A comprehension-friendly story set in a Lagos market.'},
+  {id:'l9',type:'Practice paper',title:'English Language practice paper 1',mb:3,blurb:'Comprehension, lexis and structure, with a marking guide.'},
+  {id:'l10',type:'Practice paper',title:'Mathematics practice paper 1',mb:3,blurb:'Objective and theory questions on SS1 to SS2 topics.'}
+];
+const CAREERS=[
+  {n:'Software engineer',tags:['computers','building'],subj:['Mathematics','English','Physics'],path:['Learn Python and basic web development','Build three small projects and share them','Study Computer Science or complete a structured bootcamp','Apply for internships and junior roles']},
+  {n:'Civil engineer',tags:['building'],subj:['Mathematics','Physics','Chemistry'],path:['Strengthen algebra, geometry and mechanics','Visit a construction site or shadow an engineer','Study Civil Engineering at university or polytechnic','Join COREN as a graduate member after your degree']},
+  {n:'Medical doctor',tags:['health','people'],subj:['Biology','Chemistry','Physics'],path:['Aim for strong grades in the three sciences','Volunteer at a clinic or health outreach','Prepare for medical school admission','Complete the medical degree and housemanship']},
+  {n:'Nurse or midwife',tags:['health','people'],subj:['Biology','Chemistry','English'],path:['Build a strong base in Biology and Chemistry','Shadow a nurse at a local clinic','Enrol in a nursing programme','Register with the nursing council after qualifying']},
+  {n:'Pharmacist',tags:['health'],subj:['Chemistry','Biology','Mathematics'],path:['Focus on Chemistry and Biology','Visit a community pharmacy','Study Pharmacy at university','Complete the required internship']},
+  {n:'Accountant',tags:['business'],subj:['Mathematics','English','Economics'],path:['Practise percentages, ratios and bookkeeping basics','Learn spreadsheet skills','Study Accounting, then start professional exams','Train in an audit or finance firm']},
+  {n:'Lawyer',tags:['law','people'],subj:['English','Government','Literature'],path:['Read widely and practise writing arguments','Join the debate or press club','Study Law at university','Attend law school and be called to the bar']},
+  {n:'Teacher',tags:['teaching','people'],subj:['Your chosen subject','English'],path:['Tutor classmates in a subject you enjoy','Study Education or your subject plus a teaching qualification','Complete teaching practice','Register as a qualified teacher']},
+  {n:'Agricultural scientist',tags:['farming'],subj:['Biology','Chemistry','Agricultural Science'],path:['Start a school garden or a small crop trial','Study Agriculture or Agronomy','Learn soil testing and crop management','Work with farms, research institutes or agri-business']},
+  {n:'Product or graphic designer',tags:['arts','computers'],subj:['English','Fine Art','Mathematics'],path:['Practise sketching and layout every week','Learn a design tool and build a portfolio','Study design or learn through an apprenticeship','Freelance or join a studio']},
+  {n:'Entrepreneur',tags:['business','people'],subj:['Mathematics','English','Economics'],path:['Start a small project and track the costs','Learn pricing, marketing and record keeping','Study business or find a mentor','Grow with a clear plan and a small team']}
+];
+const INTERESTS=[['building','Building things'],['health','Health and care'],['computers','Computers'],['business','Business'],['law','Law and debate'],['arts','Art and design'],['teaching','Teaching'],['farming','Farming and food'],['people','Working with people']];
+const APT=[
+  ['In a group project you prefer to…',['Analyse the data','Design the poster','Lead the discussion','Build the model']],
+  ['Your free time is best spent…',['Solving puzzles','Drawing or making music','Helping a friend with a problem','Fixing or making things']],
+  ['Which school task feels easiest?',['Calculations','Writing a story','Explaining to classmates','Practicals in the lab']],
+  ['A friend’s phone stops working. You…',['Look for the cause step by step','Suggest a creative workaround','Ask what happened and reassure them','Open it and try to fix it']],
+  ['Which sounds most exciting?',['Discovering how a system works','Creating something new','Helping people','Building something useful']],
+  ['You would like a job where you…',['Think through hard problems','Express your ideas','Work with people all day','Work with your hands or outdoors']]
+];
+const APT_CAT=['Analytical','Creative','People-focused','Hands-on'];
+const APT_TAGS={0:['computers','building','business'],1:['arts','computers'],2:['people','teaching','law','health'],3:['building','farming','health']};
+const GROUPS=[
+  {id:'g1',name:'SS2 Biology Squad',about:'Plant nutrition and cell revision',members:18,seed:[['Amina','Has anyone finished the leaf diagram?','10:05'],['Tunde','Yes. Remember to label the stomata on the lower surface.','10:09']]},
+  {id:'g2',name:'Maths Problem Solvers',about:'Algebra, fractions and past questions',members:23,seed:[['Emeka','Question 4 on the fractions sheet is tricky.','09:40'],['Funke','Find the common denominator first. It is 12.','09:44']]},
+  {id:'g3',name:'JAMB 2027 Prep',about:'Weekly practice and exam tips',members:31,seed:[['Ngozi','Mock quiz on Saturday. Who is in?','08:15']]}
+];
+const BADGES=[
+  {id:'streak7',code:'7d',name:'7-day study streak',pts:100,test:()=>S.streak>=7,prog:()=>`${Math.min(S.streak,7)} of 7 days`},
+  {id:'quiz1',code:'Q1',name:'First quiz completed',pts:20,test:()=>S.quizzes>=1,prog:()=>`${Math.min(S.quizzes,1)} of 1 quiz`},
+  {id:'math',code:'MM',name:'Math Master',pts:150,test:()=>mAvg('Mathematics')>=65,prog:()=>`${Math.round(mAvg('Mathematics'))}% of 65% average`},
+  {id:'sci',code:'SC',name:'Science Champion',pts:150,test:()=>sciAvg()>=70,prog:()=>`${Math.round(sciAvg())}% of 70% average`},
+  {id:'frac',code:'FF',name:'Fraction Fixer',pts:60,test:()=>S.mastery.fractions>=70,prog:()=>`${S.mastery.fractions}% of 70%`},
+  {id:'cards',code:'FP',name:'Flashcard Pro',pts:50,test:()=>S.reviews>=20,prog:()=>`${Math.min(S.reviews,20)} of 20 reviews`},
+  {id:'off',code:'OR',name:'Offline Ready',pts:40,test:()=>Object.keys(S.downloads).length>=3,prog:()=>`${Math.min(Object.keys(S.downloads).length,3)} of 3 downloads`}
+];
+const SEED_CARDS=()=>{let n=0;const mk=(deck,by,pairs)=>pairs.map(p=>({id:'c'+(++n),deck,by,front:p[0],back:p[1],box:1,due:0,last:0}));
+  return [].concat(
+    mk('Biology','teacher',[['Powerhouse of the cell','Mitochondrion'],['Site of photosynthesis','Chloroplast'],['Green pigment in leaves','Chlorophyll'],['Pores on the leaf surface','Stomata']]),
+    mk('Maths formulas','teacher',[['Area of a circle','πr²'],['Quadratic formula','x = (−b ± √(b² − 4ac)) ÷ 2a'],['Pythagoras’ theorem','a² + b² = c²'],['Gradient of a line','(y₂ − y₁) ÷ (x₂ − x₁)']]),
+    mk('History dates','teacher',[['Nigeria becomes independent','1 October 1960'],['Nigeria becomes a republic','1963'],['Amalgamation of Northern and Southern Nigeria','1914'],['Start of the civil war','1967']]),
+    mk('Yoruba words','me',[['Water','Omi'],['Thank you','Ẹ ṣé'],['Good morning','Ẹ kú àárọ̀'],['School','Ilé-ìwé']]));};
+
+/* ---------- state ---------- */
+let ME=-1,ACC=null,S=null,KEY='';
+const seedHw=i=>{const r=rng(i*31+7);return {h1:r()<.6,h2:r()<.5,h3:r()<.3,h4:r()<.2};};
+const firstName=i=>CLASS[i].name.split(' ')[0];
+function autoComment(i){if(i<0)return '';const sc=CLASS[i].sc;const ks=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);const lo=ks[ks.length-1];
+  return `${firstName(i)} is doing well in ${TOPICS[ks[0]].n} (${sc[ks[0]]}%). ${TOPICS[lo].n} needs more practice at home (${sc[lo]}%).`;}
+const defaults=()=>({tab:'home',offline:false,points:ME>=0?CLASS[ME].pts:0,streak:ME>=0?3+(ME%5):0,lastStudy:iso(addDays(todayD,-1)),
+  mastery:ME>=0?Object.assign({},CLASS[ME].sc):{},
+  hwDone:(ROLE==='parent'&&ME>=0)?seedHw(ME):{},hl:{},bm:{},draw:{},notePage:0,day:0,cards:SEED_CARDS(),reviews:0,deck:'All',downloads:{},badges:{},
+  joined:{g1:true},msgs:{},uploads:[],tq:[],present:{},comment:autoComment(ME),comments:{},
+  sync:0,interests:[],apt:null,quizzes:0,parentMsgs:[]});
+let saveT=null;
+function flush(){clearTimeout(saveT);if(!S||!KEY)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function save(){clearTimeout(saveT);saveT=setTimeout(flush,150);}
+const mAvg=s=>SUBJECTS[s].reduce((a,k)=>a+S.mastery[k],0)/SUBJECTS[s].length;
+const sciAvg=()=>(mAvg('Biology')+mAvg('Physics')+mAvg('Chemistry'))/3;
+const scoresOf=i=>(ROLE==='student'&&i===ME)?S.mastery:CLASS[i].sc;
+const avgOf=i=>{const v=Object.values(scoresOf(i));return v.reduce((a,b)=>a+b,0)/v.length;};
+const attPct=i=>{const d=CLASS[i].att.concat(S.present[i]?[true]:[]);return Math.round(100*d.filter(Boolean).length/d.length);};
+const weakest=(ids)=>(ids||Object.keys(S.mastery)).slice().sort((a,b)=>S.mastery[a]-S.mastery[b])[0];
+
+/* ---------- shell ---------- */
+const V={student:{},teacher:{},parent:{}}; const H={}; const A={}; const F={};
+let toastT=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},2600);}
+function openModal(h){const m=$('#modal');m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${h}</div>`;m.hidden=false;}
+function closeModal(){$('#modal').hidden=true;$('#modal').innerHTML='';}
+function touchStudy(){if(S.lastStudy!==TODAY){S.streak=S.lastStudy===iso(addDays(todayD,-1))?S.streak+1:1;S.lastStudy=TODAY;toast('Study streak: '+S.streak+' days');}}
+function award(){BADGES.forEach(b=>{if(!S.badges[b.id]&&b.test()){S.badges[b.id]=TODAY;S.points+=b.pts;toast('Badge unlocked: '+b.name);}});save();}
+function addPoints(n){S.points+=n;}
+function applyResult(t,ok){if(S.mastery[t]!==undefined)S.mastery[t]=clamp(S.mastery[t]+(ok?6:-3),0,100);}
+function needNet(what){if(S.offline){toast(what+' needs internet. Your downloaded lessons still work.');return true;}return false;}
+const avgList=a=>a.reduce((x,y)=>x+y,0)/a.length;
+
+/* shared helpers used by the student dashboard and the parent report */
+function homeworkList(){
+  return HW.map(h=>({id:h.id,subj:h.subj,title:h.title,due:h.due}))
+    .concat(S.uploads.filter(u=>u.kind==='Assignment').map(u=>({id:u.id,subj:u.subj,title:u.title,due:u.due})))
+    .sort((a,b)=>a.due-b.due);
+}
+const dueText=n=>n<0?'Overdue':n===0?'Due today':n===1?'Due tomorrow':'Due in '+n+' days';
+function attDays(i){return CLASS[i].att.map(Boolean).concat(S.present[i]?[true]:[]);}
+
+/* ---------- accounts and login ---------- */
+/* Prototype-grade sign-in: PINs are derived in the page, so this shows the flow but is not secure.
+   A production version needs a server that checks hashed passwords. */
+const SALT='imo-prototype-2026';
+const hs=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;};
+const defaultPin=id=>String(1000+Math.floor(rng(hs(SALT+id))()*9000));
+const ACCOUNTS={
+  student:CLASS.map((c,i)=>({id:c.id,name:c.name,ref:i})),
+  parent:CLASS.map((c,i)=>({id:c.id.replace('SS2-','PAR-'),name:'Parent of '+c.name,ref:i})),
+  teacher:[{id:'TCH-001',name:'Mrs. Adebayo',ref:-1}]
+};
+const pinOf=id=>{try{return localStorage.getItem('imo.pin.'+id)||defaultPin(id);}catch(e){return defaultPin(id);}};
+const ROLEINFO={
+  student:{label:'Student',idLabel:'Student ID',ph:'e.g. SS2-001',help:'Ask your class teacher for a new login slip.'},
+  teacher:{label:'Teacher',idLabel:'Teacher ID',ph:'e.g. TCH-001',help:'Ask the school administrator to reset your PIN.'},
+  parent:{label:'Parent',idLabel:'Parent code',ph:'e.g. PAR-001',help:'Ask your child’s class teacher for a new login slip.'}
+};
+let fails=0,lockUntil=0;
+function renderLogin(){
+  const ri=ROLEINFO[ROLE],demo=ACCOUNTS[ROLE][0];
+  $('#tabs').hidden=true;$('#whoami').textContent='';$('#acctbtn').hidden=true;$('#netbtn').hidden=true;$('#offline-banner').hidden=true;
+  $('#main').innerHTML=`<div class="login"><div class="card"><h2>${esc(ri.label)} login</h2>
+    <p class="muted">Enter your ${esc(ri.idLabel.toLowerCase())} and PIN from your login slip.</p>
+    <form data-form="login">
+      <div class="field"><label for="lid">${esc(ri.idLabel)}</label><input type="text" id="lid" placeholder="${esc(ri.ph)}" autocomplete="username" autocapitalize="characters"></div>
+      <div class="field"><label for="lpin">PIN</label><input type="password" id="lpin" class="pin" inputmode="numeric" maxlength="8" autocomplete="current-password" placeholder="••••"></div>
+      <div id="lerr" class="callout" role="alert" hidden style="margin-bottom:12px;border-color:var(--bad);background:var(--bad-bg)"></div>
+      <button class="btn" type="submit" style="width:100%">Log in</button>
+    </form>
+    <p class="muted" style="margin:12px 0 0"><small>Forgot your PIN? ${esc(ri.help)}</small></p></div>
+    <div class="card flat" style="margin-top:12px"><b>Demo login (prototype only)</b>
+      <p class="muted" style="margin:4px 0 8px">${esc(demo.name)} · ${esc(demo.id)} · PIN <span class="mono">${esc(pinOf(demo.id))}</span></p>
+      <button class="btn sec sm" data-act="fillDemo" data-id="${esc(demo.id)}">Fill in demo login</button></div></div>`;
+}
+F.login=f=>{
+  const now=Date.now(),err=$('#lerr');
+  const show=m=>{err.textContent=m;err.hidden=false;};
+  if(now<lockUntil){show('Too many attempts. Wait '+Math.ceil((lockUntil-now)/1000)+' seconds and try again.');return;}
+  const id=$('#lid').value.trim().toUpperCase(),pin=$('#lpin').value.trim();
+  const acc=ACCOUNTS[ROLE].find(a=>a.id===id);
+  if(!acc||pin!==pinOf(acc.id)){
+    fails++;
+    if(fails>=5){fails=0;lockUntil=now+30000;show('Too many attempts. Wait 30 seconds and try again.');}
+    else show('The ID or PIN is not right. Check your login slip and try again.');
+    return;
+  }
+  fails=0;try{sessionStorage.setItem('imo.sess.'+ROLE,acc.id);}catch(e){}
+  startSession(acc);
+};
+function startSession(acc){
+  ACC=acc;ME=acc.ref;KEY='imo.v2.'+ROLE+'.'+acc.id;
+  S=defaults();
+  try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(defaults(),JSON.parse(raw));}catch(e){}
+  $('#whoami').textContent=acc.name;$('#acctbtn').hidden=false;$('#netbtn').hidden=ROLE!=='student';
+  render();window.scrollTo(0,0);
+}
+A.fillDemo=d=>{$('#lid').value=d.id;$('#lpin').value=pinOf(d.id);};
+A.acct=()=>{
+  openModal(`<h3>${esc(ACC.name)}</h3><p class="muted">${esc(ROLEINFO[ROLE].idLabel)}: ${esc(ACC.id)}</p>
+  <form data-form="chpin"><div class="field"><label for="cp0">Current PIN</label><input type="password" id="cp0" class="pin" inputmode="numeric" maxlength="8" autocomplete="current-password"></div>
+  <div class="field"><label for="cp1">New PIN (4 to 8 digits)</label><input type="password" id="cp1" class="pin" inputmode="numeric" maxlength="8" autocomplete="new-password"></div>
+  <div class="row sp"><div class="row"><button class="btn" type="submit">Change PIN</button><button class="btn ghost" type="button" data-act="close">Cancel</button></div><button class="btn sec" type="button" data-act="logout">Log out</button></div></form>`);
+};
+F.chpin=f=>{
+  const a=$('#cp0').value.trim(),b=$('#cp1').value.trim();
+  if(a!==pinOf(ACC.id)){toast('The current PIN is not right.');return;}
+  if(!/^\d{4,8}$/.test(b)){toast('Use 4 to 8 digits for the new PIN.');return;}
+  try{localStorage.setItem('imo.pin.'+ACC.id,b);}catch(e){toast('This device could not save the new PIN.');return;}
+  closeModal();toast('PIN changed. Use it next time you log in.');
+};
+A.logout=()=>{flush();try{sessionStorage.removeItem('imo.sess.'+ROLE);}catch(e){}closeModal();ACC=null;S=null;ME=-1;KEY='';renderLogin();window.scrollTo(0,0);};
+
+/* ---------- navigation and rendering ---------- */
+const TABS={
+  student:[['home','Home'],['notes','Notes'],['tutor','AI tutor'],['cards','Flashcards'],['quiz','Quizzes'],['learn','Adaptive'],['rewards','Rewards'],['library','Library'],['exams','Exam prep'],['careers','Careers'],['groups','Groups']],
+  teacher:[['overview','Overview'],['content','Content'],['grading','Grading'],['attendance','Attendance'],['accounts','Logins']],
+  parent:[['report','Weekly report']]
+};
+function render(){
+  if(!S){renderLogin();return;}
+  const tabs=TABS[ROLE];
+  if(!tabs.some(t=>t[0]===S.tab))S.tab=tabs[0][0];
+  if(ROLE==='student'){const nb=$('#netbtn');nb.textContent=S.offline?'Offline mode':'Online';nb.setAttribute('aria-pressed',String(S.offline));}
+  const bn=$('#offline-banner');bn.hidden=!(ROLE==='student'&&S.offline);
+  if(!bn.hidden)bn.textContent='Offline mode. Downloaded lessons, notes, flashcards and quizzes work. Activity is queued and syncs when you reconnect.';
+  const tb=$('#tabs');tb.hidden=tabs.length<2;
+  tb.innerHTML=tabs.map(t=>`<button class="tab" data-act="tab" data-t="${t[0]}" ${t[0]===S.tab?'aria-current="page"':''}>${t[1]}</button>`).join('');
+  $('#main').innerHTML=V[ROLE][S.tab]();
+  if(H[S.tab])H[S.tab]();
+}
+document.addEventListener('click',e=>{
+  if(e.target.id==='modal'){closeModal();return;}
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const fn=A[t.dataset.act];if(fn)fn(t.dataset,t,e);
+});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();
+  const fn=F[f.dataset.form];if(fn)fn(f);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+A.close=closeModal;
+A.tab=d=>{S.tab=d.t;save();render();window.scrollTo(0,0);};
+A.net=()=>{S.offline=!S.offline;if(!S.offline&&S.sync>0){toast('Back online. Synced '+S.sync+' queued items.');S.sync=0;}else toast(S.offline?'Offline mode on':'Back online');save();render();};
+function boot(){
+  let sid=null;try{sid=sessionStorage.getItem('imo.sess.'+ROLE);}catch(e){}
+  const acc=sid&&ACCOUNTS[ROLE].find(a=>a.id===sid);
+  if(acc)startSession(acc);else renderLogin();
+}
+
+/* ================= PARENT REPORT ================= */
+V.parent.report=()=>{
+  const kid=CLASS[ME];
+  const subs=Object.keys(SUBJECTS).map(s=>[s,Math.round(mAvg(s))]);
+  const hw=homeworkList();const done=hw.filter(h=>S.hwDone[h.id]).length;
+  const days=attDays(ME);const att=days.filter(Boolean).length,tot=days.length;
+  const overall=Math.round(avgList(subs.map(s=>s[1])));
+  const monday=addDays(todayD,-((todayD.getDay()+6)%7));
+  return `<div><h2>Weekly report: ${esc(kid.name)}</h2><p class="muted">SS2A · Week of ${esc(fmtDate(monday))} · sample data</p></div>
+  <div class="grid sm">
+    <div class="card"><small>Overall average</small><div class="stat mono">${overall}%</div></div>
+    <div class="card"><small>Attendance</small><div class="stat mono">${att} / ${tot}</div><small>days present</small></div>
+    <div class="card"><small>Homework</small><div class="stat mono">${done} / ${hw.length}</div><small>handed in</small></div>
+    <div class="card"><small>Study streak</small><div class="stat mono">${S.streak}</div><small>days</small></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Grades</h3><div class="scroll"><table><thead><tr><th>Subject</th><th>Average</th><th>Grade</th></tr></thead><tbody>${subs.map(([s,p])=>`<tr><td>${esc(s)}</td><td>${p}%</td><td>${pill(GRADE(p),lvl(p))}</td></tr>`).join('')}</tbody></table></div></div>
+    <div class="card"><h3>Homework status</h3>${hw.map(h=>`<div class="item"><div><b>${esc(h.title)}</b><small>${esc(h.subj)} · ${esc(fmtDate(addDays(todayD,h.due)))}</small></div>${S.hwDone[h.id]?pill('Done','good'):pill(dueText(h.due),h.due<=1?'warn':'')}</div>`).join('')}</div>
+  </div>
+  <div class="card"><h3>Teacher’s comment</h3><p>${esc(S.comment)}</p></div>
+  <div class="card"><h3>Message the class teacher</h3>${S.parentMsgs.map(m=>`<div class="msg me" style="margin-bottom:8px;max-width:100%">${esc(m)}</div>`).join('')}
+    <form data-form="pmsg"><div class="field"><label for="pm">Your message</label><textarea id="pm" placeholder="Write a short message"></textarea></div><button class="btn" type="submit">Send message</button></form></div>`;
+};
+F.pmsg=f=>{const v=$('#pm').value.trim();if(!v){toast('Write a message first.');return;}S.parentMsgs.push(v);save();toast('Message saved. Messages reach the class teacher once the apps share a school database.');render();};
+
+boot();
+</script>

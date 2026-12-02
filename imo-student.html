@@ -1,0 +1,877 @@
+<title>Imo Student</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: slim top bar with role switch, scrollable tab strip, one content column that opens into card grids. Palette: school-chalk green on a pale green-grey ground, highlighter yellow as the only warm note. */
+:root{
+  --bg:#f3f6f1; --surface:#ffffff; --surface2:#eaf0e8; --ink:#13241b; --muted:#53655a; --line:#d6dfd3;
+  --brand:#0e6b43; --brand-ink:#ffffff; --brand-soft:#d9eee1;
+  --hl1:#ffe066; --hl2:#a8e6bf; --hl3:#ffc2d1;
+  --good:#1a7a43; --good-bg:#dcf1e4; --warn:#8f5f00; --warn-bg:#faedc9; --bad:#b4351a; --bad-bg:#fadfd6;
+  --font-display:'Space Grotesk',system-ui,sans-serif; --font-body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1612; --surface:#16211a; --surface2:#1d2b22; --ink:#e7efe9; --muted:#9bb0a2; --line:#2a3b30;
+  --brand:#46d393; --brand-ink:#06241a; --brand-soft:#173a2b;
+  --hl1:#7a6a14; --hl2:#1f5a3a; --hl3:#6b2a3e;
+  --good:#4cc884; --good-bg:#15301f; --warn:#e0b34a; --warn-bg:#3a2f10; --bad:#ef8a68; --bad-bg:#3b1f15; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1612; --surface:#16211a; --surface2:#1d2b22; --ink:#e7efe9; --muted:#9bb0a2; --line:#2a3b30;
+  --brand:#46d393; --brand-ink:#06241a; --brand-soft:#173a2b;
+  --hl1:#7a6a14; --hl2:#1f5a3a; --hl3:#6b2a3e;
+  --good:#4cc884; --good-bg:#15301f; --warn:#e0b34a; --warn-bg:#3a2f10; --bad:#ef8a68; --bad-bg:#3b1f15; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 28px}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:1.35rem} h3{font-size:1.05rem} h4{font-size:.95rem}
+p{margin:0 0 .6em} small,.muted{color:var(--muted)} small{font-size:.8rem}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{max-width:1040px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;gap:10px;align-items:center;min-width:0}
+.brand b{font-family:var(--font-display);font-size:1.25rem;display:block;line-height:1.1}
+.brand small{display:block}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:1.3rem}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:7px 14px;cursor:pointer;color:var(--muted);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.tab{flex:none;border:1px solid transparent;background:none;border-radius:8px;padding:7px 12px;cursor:pointer;color:var(--muted);font-weight:500;white-space:nowrap}
+.tab:hover{background:var(--surface2)}
+.tab[aria-current=page]{background:var(--brand-soft);color:var(--brand);border-color:var(--brand)}
+main{padding-top:18px;display:flex;flex-direction:column;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.sp{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.grid.sm{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card.flat{background:var(--surface2);border-color:transparent}
+.card h3{margin-bottom:10px}
+.stack{display:flex;flex-direction:column;gap:10px;min-width:0}
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);min-width:0}
+.item:first-child{border-top:0;padding-top:0}
+.item>div{min-width:0}
+.item b{display:block;overflow-wrap:anywhere}
+.btn{border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);border-radius:9px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn:hover{filter:brightness(1.07)}
+.btn.sec{background:var(--surface);color:var(--brand)}
+.btn.ghost{background:none;color:var(--muted);border-color:var(--line)}
+.btn.sm{padding:5px 10px;font-size:.85rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+input[type=text],input[type=date],input[type=search],select,textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-size:.85rem;font-weight:500;margin-bottom:4px}
+.field{margin-bottom:10px}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:600;background:var(--surface2);color:var(--muted);white-space:nowrap}
+.pill.good{background:var(--good-bg);color:var(--good)} .pill.warn{background:var(--warn-bg);color:var(--warn)} .pill.bad{background:var(--bad-bg);color:var(--bad)} .pill.brand{background:var(--brand-soft);color:var(--brand)}
+.bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--good)}
+.bar.warn i{background:var(--warn)} .bar.bad i{background:var(--bad)}
+.stat{font-family:var(--font-display);font-size:1.7rem;font-weight:700;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 12px;cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.scroll{overflow-x:auto}
+.days{display:flex;gap:4px;flex-wrap:wrap}
+.day{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:.72rem;font-weight:600;background:var(--surface2);color:var(--muted)}
+.day.p{background:var(--good-bg);color:var(--good)} .day.a{background:var(--bad-bg);color:var(--bad)}
+.callout{border-left:4px solid var(--warn);background:var(--warn-bg);padding:10px 14px;border-radius:0 9px 9px 0}
+.callout.good{border-color:var(--good);background:var(--good-bg)}
+.note-text{font-size:1.05rem;line-height:1.85;max-width:65ch}
+.snt{cursor:pointer;border-radius:4px;padding:1px 0}
+.snt:hover{background:var(--surface2)}
+.snt.h1{background:var(--hl1)} .snt.h2{background:var(--hl2)} .snt.h3{background:var(--hl3)}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{border-color:var(--ink)}
+canvas.pad{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;touch-action:none;display:block;cursor:crosshair}
+.chat{display:flex;flex-direction:column;gap:12px;max-height:560px;overflow-y:auto;padding-right:4px}
+.msg{max-width:92%;padding:10px 14px;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--brand);color:var(--brand-ink)}
+.msg.bot{align-self:flex-start;background:var(--surface2)}
+.msg svg{max-width:100%;height:auto;display:block;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 12px;margin-top:6px;cursor:pointer}
+.opt:hover{border-color:var(--brand)}
+.opt.ok{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.flash{min-height:190px;display:grid;place-items:center;text-align:center;border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--surface);cursor:pointer}
+.flash .t{font-family:var(--font-display);font-size:1.5rem;overflow-wrap:anywhere}
+.boxes{display:flex;gap:6px}
+.boxes span{flex:1;text-align:center;background:var(--surface2);border-radius:8px;padding:6px 2px;font-size:.8rem}
+.boxes b{display:block;font-size:1.15rem;font-family:var(--font-display)}
+.medal{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;background:var(--hl1);color:#3b2f00;border:3px solid #c9a400;flex:none}
+.medal.lock{background:var(--surface2);color:var(--muted);border-color:var(--line)}
+.modal{position:fixed;inset:0;background:rgba(5,15,10,.6);display:grid;place-items:center;padding:16px;z-index:50;overflow-y:auto}
+.modal[hidden]{display:none}
+.sheet{background:var(--surface);border-radius:14px;max-width:640px;width:100%;padding:20px;max-height:92vh;overflow-y:auto}
+.cert{border:6px double var(--brand);padding:28px 18px;text-align:center;background:var(--surface);border-radius:6px}
+.cert h2{font-size:1.6rem;color:var(--brand)} .cert .nm{font-family:var(--font-display);font-size:1.7rem;margin:10px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;max-width:92vw;font-weight:500}
+.toast[hidden]{display:none}
+#offline-banner{background:var(--warn-bg);color:var(--warn);padding:8px 14px;border-radius:9px;margin-top:10px;font-weight:500}
+.fbar{width:100%;max-width:260px;height:auto;display:block}
+.qr{background:#fff;padding:10px;border-radius:8px;display:inline-block}
+.foot{margin-top:22px;text-align:center;color:var(--muted);font-size:.8rem}
+.mono{font-variant-numeric:tabular-nums}
+.login{max-width:420px;margin:6vh auto 0}.login .card{padding:24px}.pin{letter-spacing:.25em}
+input[type=password]{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div id="app">
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">I</span><div><b>Imo</b><small id="brandsub">Student app · Greenfield College (sample school)</small></div></div>
+    <div class="ctrl">
+      <span id="whoami" class="muted"></span>
+      <button class="btn sec sm" id="netbtn" data-act="net" hidden></button>
+      <button class="btn ghost sm" id="acctbtn" data-act="acct" hidden>Account</button>
+    </div>
+  </header>
+  <div id="offline-banner" hidden></div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <main id="main"></main>
+  <p class="foot">Prototype with sample data. Your progress is saved in this browser only.</p>
+</div>
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+'use strict';
+const ROLE='student';
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+const fmtDate=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const pill=(t,c='')=>`<span class="pill ${c}">${esc(t)}</span>`;
+const lvl=p=>p>=70?'good':p>=50?'warn':'bad';
+const bar=p=>`<div class="bar ${p>=70?'':p>=50?'warn':'bad'}" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${clamp(p,0,100)}%"></i></div>`;
+const todayD=new Date(); const TODAY=iso(todayD);
+
+/* ---------- curriculum ---------- */
+const SUBJECTS={Mathematics:['fractions','linear','quad'],Biology:['photo','cell'],Physics:['newton','elec'],Chemistry:['acids'],English:['tenses'],History:['history']};
+const TOPICS={fractions:{n:'Fractions',s:'Mathematics'},linear:{n:'Linear equations',s:'Mathematics'},quad:{n:'Quadratic equations',s:'Mathematics'},photo:{n:'Photosynthesis',s:'Biology'},cell:{n:'Cell structure',s:'Biology'},newton:{n:"Newton's laws",s:'Physics'},elec:{n:'Electricity',s:'Physics'},acids:{n:'Acids and bases',s:'Chemistry'},tenses:{n:'Tenses',s:'English'},history:{n:'Nigerian history',s:'History'}};
+const GRADE=p=>p>=75?'A1':p>=70?'B2':p>=65?'B3':p>=60?'C4':p>=55?'C5':p>=50?'C6':p>=45?'D7':p>=40?'E8':'F9';
+
+const QB=[
+ {s:'Mathematics',t:'fractions',ty:'mcq',q:'What is 1/2 + 1/3?',o:['5/6','2/5','2/6','1/6'],a:0,e:'Use a common denominator of 6: 3/6 + 2/6 = 5/6.'},
+ {s:'Mathematics',t:'fractions',ty:'gap',q:'3/4 of 20 is ___.',a:['15'],e:'20 ÷ 4 = 5, then 5 × 3 = 15.'},
+ {s:'Mathematics',t:'fractions',ty:'short',q:'Explain how to add fractions that have different denominators.',k:['common denominator','same denominator','lcm','lowest common multiple'],e:'Find a common denominator, convert each fraction, then add the numerators.'},
+ {s:'Mathematics',t:'linear',ty:'mcq',q:'Solve 2x + 6 = 14.',o:['x = 4','x = 10','x = 7','x = 3'],a:0,e:'Subtract 6 from both sides: 2x = 8, so x = 4.'},
+ {s:'Mathematics',t:'linear',ty:'gap',q:'If 3x = 21, then x = ___.',a:['7'],e:'Divide both sides by 3.'},
+ {s:'Mathematics',t:'linear',ty:'short',q:'What is the first step in solving 5x − 3 = 12?',k:['add 3','+3','add three','both sides'],e:'Add 3 to both sides to get 5x = 15.'},
+ {s:'Mathematics',t:'quad',ty:'mcq',q:'What are the roots of x² − 5x + 6 = 0?',o:['2 and 3','−2 and −3','1 and 6','5 and 1'],a:0,e:'(x − 2)(x − 3) = 0, so x = 2 or x = 3.'},
+ {s:'Mathematics',t:'gen',ty:'mcq',q:'Find 20% of 150.',o:['15','30','20','45'],a:1,e:'20% = 0.2, and 0.2 × 150 = 30.'},
+ {s:'Mathematics',t:'gen',ty:'mcq',q:'Simplify 2³ × 2².',o:['2⁶','4⁵','2⁵','4⁶'],a:2,e:'Add the powers when the base is the same: 2^(3+2) = 2⁵.'},
+ {s:'Biology',t:'photo',ty:'mcq',q:'Which gas do plants absorb during photosynthesis?',o:['Oxygen','Carbon dioxide','Nitrogen','Hydrogen'],a:1,e:'Plants take in carbon dioxide through the stomata.'},
+ {s:'Biology',t:'photo',ty:'gap',q:'The green pigment in leaves is called ___.',a:['chlorophyll'],e:'Chlorophyll absorbs light energy.'},
+ {s:'Biology',t:'photo',ty:'short',q:'State two raw materials needed for photosynthesis.',k:['water','carbon dioxide','co2'],need:2,e:'Carbon dioxide and water.'},
+ {s:'Biology',t:'cell',ty:'mcq',q:'Which organelle is the site of respiration in a cell?',o:['Nucleus','Mitochondrion','Ribosome','Vacuole'],a:1,e:'Mitochondria release energy from glucose.'},
+ {s:'Biology',t:'gen',ty:'mcq',q:'Which part of the cell contains genetic material?',o:['Cell wall','Cytoplasm','Nucleus','Vacuole'],a:2,e:'The nucleus holds the chromosomes.'},
+ {s:'Physics',t:'newton',ty:'mcq',q:'What is the SI unit of force?',o:['Joule','Watt','Newton','Pascal'],a:2,e:'Force is measured in newtons (N).'},
+ {s:'Physics',t:'newton',ty:'gap',q:'F = m × ___.',a:['a','acceleration'],e:'Newton’s second law: force = mass × acceleration.'},
+ {s:'Physics',t:'elec',ty:'mcq',q:'Which equation is Ohm’s law?',o:['V = IR','P = IV','I = VR','R = VI'],a:0,e:'Voltage equals current times resistance.'},
+ {s:'Physics',t:'gen',ty:'mcq',q:'Speed is distance divided by what?',o:['Mass','Time','Force','Area'],a:1,e:'Speed = distance ÷ time.'},
+ {s:'Chemistry',t:'acids',ty:'mcq',q:'What is the pH of a neutral solution?',o:['0','7','14','10'],a:1,e:'pH 7 is neutral; below 7 is acidic and above 7 is alkaline.'},
+ {s:'Chemistry',t:'acids',ty:'gap',q:'Blue litmus paper turns red in an ___ solution.',a:['acid','acidic'],e:'Acids turn blue litmus red.'},
+ {s:'Chemistry',t:'gen',ty:'mcq',q:'What is the chemical symbol for sodium?',o:['S','So','Na','Sd'],a:2,e:'Na comes from the Latin name natrium.'},
+ {s:'English',t:'tenses',ty:'mcq',q:'Choose the correct word: She ___ to school yesterday.',o:['go','goes','went','gone'],a:2,e:'“Yesterday” needs the simple past: went.'},
+ {s:'English',t:'tenses',ty:'gap',q:'The past tense of “bring” is ___.',a:['brought'],e:'Bring, brought, brought.'},
+ {s:'English',t:'gen',ty:'mcq',q:'Choose the word opposite in meaning to “scarce”.',o:['Rare','Abundant','Tiny','Costly'],a:1,e:'Scarce means not enough; abundant means plenty.'},
+ {s:'English',t:'gen',ty:'mcq',q:'Which of these is an abstract noun?',o:['Table','Lagos','Honesty','Teacher'],a:2,e:'Honesty is a quality, not something you can touch.'},
+ {s:'History',t:'history',ty:'mcq',q:'In which year did Nigeria become independent?',o:['1957','1960','1963','1966'],a:1,e:'Nigeria became independent on 1 October 1960.'},
+ {s:'History',t:'history',ty:'mcq',q:'In which year did Nigeria become a republic?',o:['1960','1963','1966','1979'],a:1,e:'Nigeria became a republic in 1963.'}
+];
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9/.²]/g,'');
+function grade(it,ans){
+  if(ans===null||ans===undefined||ans==='')return false;
+  if(it.ty==='mcq')return Number(ans)===it.a;
+  if(it.ty==='gap')return it.a.some(x=>norm(x)===norm(ans));
+  const t=String(ans).toLowerCase();return it.k.filter(k=>t.includes(k)).length>=(it.need||1);
+}
+
+/* ---------- class data (sample) ---------- */
+const NAMES=['Chidera Okafor','Adaeze Nwosu','Tunde Bakare','Amina Yusuf','Emeka Obi','Funke Adeyemi','Ibrahim Musa','Ngozi Eze','Seyi Ogunleye','Blessing Udoh','Chukwuma Nnaji','Zainab Lawal','Oluwaseun Ajayi','Kelechi Okeke','Halima Bello','David Etim','Ifeoma Ani','Segun Fashola','Maryam Sani','Uche Okonkwo','Titilayo Balogun','Ebuka Madu','Rukayat Salami','Joseph Effiong'];
+const R=rng(2026);
+const MEAN={fractions:55,linear:38,quad:45,photo:68,cell:72,newton:58,elec:52,acids:62,tenses:70,history:66};
+const CLASS=NAMES.map((n,i)=>{
+  const sc={};Object.keys(MEAN).forEach(k=>sc[k]=clamp(Math.round(MEAN[k]+(R()-0.5)*44),8,98));
+  const p=i===7?0.6:i===11?0.7:i===3?0.78:0.93;
+  return{id:'SS2-'+String(i+1).padStart(3,'0'),name:n,sc,att:Array.from({length:10},()=>R()<p),pts:Math.round(300+R()*1300)};
+});
+const GKEY=rng(77);
+const EXAM_KEY=[2,0,3,1,2,0];
+const EXAM_Q=['Unit of force','Roots of x² − 5x + 6','Plant pigment','Acids turn litmus','Past tense of go','Year of independence'];
+CLASS.forEach(c=>{c.ex=EXAM_KEY.map(k=>GKEY()<0.62?k:(k+1+Math.floor(GKEY()*3))%4);});
+
+/* ---------- content ---------- */
+const SCHEDULE=[
+  {time:'08:00',subj:'Mathematics',topic:'Solving linear equations',room:'Room 4',tab:'learn'},
+  {time:'09:20',subj:'Biology',topic:'Photosynthesis: raw materials and products',room:'Lab 1',tab:'notes'},
+  {time:'11:00',subj:'English',topic:'Tenses and sentence structure',room:'Room 2',tab:'quiz'},
+  {time:'12:30',subj:'Physics',topic:'Force and acceleration',room:'Lab 2',tab:'tutor'}
+];
+const HW=[
+  {id:'h1',subj:'Mathematics',title:'Fractions worksheet, Exercise 4B',due:1},
+  {id:'h2',subj:'Biology',title:'Label and colour the leaf cross-section',due:2},
+  {id:'h3',subj:'English',title:'Essay: “A day in my community”',due:4},
+  {id:'h4',subj:'Physics',title:'Newton’s laws problems 1 to 8',due:6}
+];
+const TESTS=[
+  {subj:'Mathematics',title:'Algebra test',due:3,topics:['linear','fractions']},
+  {subj:'Biology',title:'Plant nutrition test',due:8,topics:['photo','cell']},
+  {subj:'Physics',title:'Mechanics test',due:12,topics:['newton','elec']}
+];
+const NOTES=[
+  {t:'What is photosynthesis?',s:['Photosynthesis is the process by which green plants make their own food.','It takes place mainly in the leaves, inside structures called chloroplasts.','Chloroplasts contain chlorophyll, the green pigment that absorbs sunlight.','Plants are called producers because they make food for other living things.']},
+  {t:'Raw materials and products',s:['The raw materials are carbon dioxide from the air and water from the soil.','Light energy from the sun powers the reaction.','The products are glucose, which is a sugar, and oxygen gas.','Oxygen leaves the leaf through tiny pores called stomata.','Word equation: carbon dioxide + water → glucose + oxygen, in the presence of light and chlorophyll.']},
+  {t:'Factors affecting the rate',s:['Light intensity: more light increases the rate until another factor becomes limiting.','Carbon dioxide concentration: a higher concentration increases the rate up to a point.','Temperature: enzymes work best at about 25 to 35 degrees Celsius and are damaged by high heat.','Water supply: a shortage causes the stomata to close and slows photosynthesis.']}
+];
+const LIB=[
+  {id:'l1',type:'Textbook',title:'Mathematics for SS2 (sample textbook)',mb:42,blurb:'Chapters on algebra, fractions, quadratics and statistics with worked examples.'},
+  {id:'l2',type:'Textbook',title:'Biology for SS2 (sample textbook)',mb:55,blurb:'Plant nutrition, cell structure, ecology and genetics.'},
+  {id:'l3',type:'Textbook',title:'Physics for SS2 (sample textbook)',mb:48,blurb:'Motion, forces, energy, electricity and waves.'},
+  {id:'l4',type:'Video',title:'Photosynthesis explained (12 min)',mb:85,blurb:'Animated walk through the leaf, with a labelled diagram.'},
+  {id:'l5',type:'Video',title:'Solving linear equations (9 min)',mb:64,blurb:'Four worked examples, from one-step to two-step equations.'},
+  {id:'l6',type:'Video',title:'Setting up a titration (7 min)',mb:52,blurb:'Practical demonstration for the chemistry lab.'},
+  {id:'l7',type:'Storybook',title:'Folktales of the Forest (sample storybook)',mb:12,blurb:'Short illustrated tales for reading practice.'},
+  {id:'l8',type:'Storybook',title:'The Market Day Mystery (sample storybook)',mb:9,blurb:'A comprehension-friendly story set in a Lagos market.'},
+  {id:'l9',type:'Practice paper',title:'English Language practice paper 1',mb:3,blurb:'Comprehension, lexis and structure, with a marking guide.'},
+  {id:'l10',type:'Practice paper',title:'Mathematics practice paper 1',mb:3,blurb:'Objective and theory questions on SS1 to SS2 topics.'}
+];
+const CAREERS=[
+  {n:'Software engineer',tags:['computers','building'],subj:['Mathematics','English','Physics'],path:['Learn Python and basic web development','Build three small projects and share them','Study Computer Science or complete a structured bootcamp','Apply for internships and junior roles']},
+  {n:'Civil engineer',tags:['building'],subj:['Mathematics','Physics','Chemistry'],path:['Strengthen algebra, geometry and mechanics','Visit a construction site or shadow an engineer','Study Civil Engineering at university or polytechnic','Join COREN as a graduate member after your degree']},
+  {n:'Medical doctor',tags:['health','people'],subj:['Biology','Chemistry','Physics'],path:['Aim for strong grades in the three sciences','Volunteer at a clinic or health outreach','Prepare for medical school admission','Complete the medical degree and housemanship']},
+  {n:'Nurse or midwife',tags:['health','people'],subj:['Biology','Chemistry','English'],path:['Build a strong base in Biology and Chemistry','Shadow a nurse at a local clinic','Enrol in a nursing programme','Register with the nursing council after qualifying']},
+  {n:'Pharmacist',tags:['health'],subj:['Chemistry','Biology','Mathematics'],path:['Focus on Chemistry and Biology','Visit a community pharmacy','Study Pharmacy at university','Complete the required internship']},
+  {n:'Accountant',tags:['business'],subj:['Mathematics','English','Economics'],path:['Practise percentages, ratios and bookkeeping basics','Learn spreadsheet skills','Study Accounting, then start professional exams','Train in an audit or finance firm']},
+  {n:'Lawyer',tags:['law','people'],subj:['English','Government','Literature'],path:['Read widely and practise writing arguments','Join the debate or press club','Study Law at university','Attend law school and be called to the bar']},
+  {n:'Teacher',tags:['teaching','people'],subj:['Your chosen subject','English'],path:['Tutor classmates in a subject you enjoy','Study Education or your subject plus a teaching qualification','Complete teaching practice','Register as a qualified teacher']},
+  {n:'Agricultural scientist',tags:['farming'],subj:['Biology','Chemistry','Agricultural Science'],path:['Start a school garden or a small crop trial','Study Agriculture or Agronomy','Learn soil testing and crop management','Work with farms, research institutes or agri-business']},
+  {n:'Product or graphic designer',tags:['arts','computers'],subj:['English','Fine Art','Mathematics'],path:['Practise sketching and layout every week','Learn a design tool and build a portfolio','Study design or learn through an apprenticeship','Freelance or join a studio']},
+  {n:'Entrepreneur',tags:['business','people'],subj:['Mathematics','English','Economics'],path:['Start a small project and track the costs','Learn pricing, marketing and record keeping','Study business or find a mentor','Grow with a clear plan and a small team']}
+];
+const INTERESTS=[['building','Building things'],['health','Health and care'],['computers','Computers'],['business','Business'],['law','Law and debate'],['arts','Art and design'],['teaching','Teaching'],['farming','Farming and food'],['people','Working with people']];
+const APT=[
+  ['In a group project you prefer to…',['Analyse the data','Design the poster','Lead the discussion','Build the model']],
+  ['Your free time is best spent…',['Solving puzzles','Drawing or making music','Helping a friend with a problem','Fixing or making things']],
+  ['Which school task feels easiest?',['Calculations','Writing a story','Explaining to classmates','Practicals in the lab']],
+  ['A friend’s phone stops working. You…',['Look for the cause step by step','Suggest a creative workaround','Ask what happened and reassure them','Open it and try to fix it']],
+  ['Which sounds most exciting?',['Discovering how a system works','Creating something new','Helping people','Building something useful']],
+  ['You would like a job where you…',['Think through hard problems','Express your ideas','Work with people all day','Work with your hands or outdoors']]
+];
+const APT_CAT=['Analytical','Creative','People-focused','Hands-on'];
+const APT_TAGS={0:['computers','building','business'],1:['arts','computers'],2:['people','teaching','law','health'],3:['building','farming','health']};
+const GROUPS=[
+  {id:'g1',name:'SS2 Biology Squad',about:'Plant nutrition and cell revision',members:18,seed:[['Amina','Has anyone finished the leaf diagram?','10:05'],['Tunde','Yes. Remember to label the stomata on the lower surface.','10:09']]},
+  {id:'g2',name:'Maths Problem Solvers',about:'Algebra, fractions and past questions',members:23,seed:[['Emeka','Question 4 on the fractions sheet is tricky.','09:40'],['Funke','Find the common denominator first. It is 12.','09:44']]},
+  {id:'g3',name:'JAMB 2027 Prep',about:'Weekly practice and exam tips',members:31,seed:[['Ngozi','Mock quiz on Saturday. Who is in?','08:15']]}
+];
+const BADGES=[
+  {id:'streak7',code:'7d',name:'7-day study streak',pts:100,test:()=>S.streak>=7,prog:()=>`${Math.min(S.streak,7)} of 7 days`},
+  {id:'quiz1',code:'Q1',name:'First quiz completed',pts:20,test:()=>S.quizzes>=1,prog:()=>`${Math.min(S.quizzes,1)} of 1 quiz`},
+  {id:'math',code:'MM',name:'Math Master',pts:150,test:()=>mAvg('Mathematics')>=65,prog:()=>`${Math.round(mAvg('Mathematics'))}% of 65% average`},
+  {id:'sci',code:'SC',name:'Science Champion',pts:150,test:()=>sciAvg()>=70,prog:()=>`${Math.round(sciAvg())}% of 70% average`},
+  {id:'frac',code:'FF',name:'Fraction Fixer',pts:60,test:()=>S.mastery.fractions>=70,prog:()=>`${S.mastery.fractions}% of 70%`},
+  {id:'cards',code:'FP',name:'Flashcard Pro',pts:50,test:()=>S.reviews>=20,prog:()=>`${Math.min(S.reviews,20)} of 20 reviews`},
+  {id:'off',code:'OR',name:'Offline Ready',pts:40,test:()=>Object.keys(S.downloads).length>=3,prog:()=>`${Math.min(Object.keys(S.downloads).length,3)} of 3 downloads`}
+];
+const SEED_CARDS=()=>{let n=0;const mk=(deck,by,pairs)=>pairs.map(p=>({id:'c'+(++n),deck,by,front:p[0],back:p[1],box:1,due:0,last:0}));
+  return [].concat(
+    mk('Biology','teacher',[['Powerhouse of the cell','Mitochondrion'],['Site of photosynthesis','Chloroplast'],['Green pigment in leaves','Chlorophyll'],['Pores on the leaf surface','Stomata']]),
+    mk('Maths formulas','teacher',[['Area of a circle','πr²'],['Quadratic formula','x = (−b ± √(b² − 4ac)) ÷ 2a'],['Pythagoras’ theorem','a² + b² = c²'],['Gradient of a line','(y₂ − y₁) ÷ (x₂ − x₁)']]),
+    mk('History dates','teacher',[['Nigeria becomes independent','1 October 1960'],['Nigeria becomes a republic','1963'],['Amalgamation of Northern and Southern Nigeria','1914'],['Start of the civil war','1967']]),
+    mk('Yoruba words','me',[['Water','Omi'],['Thank you','Ẹ ṣé'],['Good morning','Ẹ kú àárọ̀'],['School','Ilé-ìwé']]));};
+
+/* ---------- state ---------- */
+let ME=-1,ACC=null,S=null,KEY='';
+const seedHw=i=>{const r=rng(i*31+7);return {h1:r()<.6,h2:r()<.5,h3:r()<.3,h4:r()<.2};};
+const firstName=i=>CLASS[i].name.split(' ')[0];
+function autoComment(i){if(i<0)return '';const sc=CLASS[i].sc;const ks=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);const lo=ks[ks.length-1];
+  return `${firstName(i)} is doing well in ${TOPICS[ks[0]].n} (${sc[ks[0]]}%). ${TOPICS[lo].n} needs more practice at home (${sc[lo]}%).`;}
+const defaults=()=>({tab:'home',offline:false,points:ME>=0?CLASS[ME].pts:0,streak:ME>=0?3+(ME%5):0,lastStudy:iso(addDays(todayD,-1)),
+  mastery:ME>=0?Object.assign({},CLASS[ME].sc):{},
+  hwDone:(ROLE==='parent'&&ME>=0)?seedHw(ME):{},hl:{},bm:{},draw:{},notePage:0,day:0,cards:SEED_CARDS(),reviews:0,deck:'All',downloads:{},badges:{},
+  joined:{g1:true},msgs:{},uploads:[],tq:[],present:{},comment:autoComment(ME),comments:{},
+  sync:0,interests:[],apt:null,quizzes:0,parentMsgs:[]});
+let saveT=null;
+function flush(){clearTimeout(saveT);if(!S||!KEY)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function save(){clearTimeout(saveT);saveT=setTimeout(flush,150);}
+const mAvg=s=>SUBJECTS[s].reduce((a,k)=>a+S.mastery[k],0)/SUBJECTS[s].length;
+const sciAvg=()=>(mAvg('Biology')+mAvg('Physics')+mAvg('Chemistry'))/3;
+const scoresOf=i=>(ROLE==='student'&&i===ME)?S.mastery:CLASS[i].sc;
+const avgOf=i=>{const v=Object.values(scoresOf(i));return v.reduce((a,b)=>a+b,0)/v.length;};
+const attPct=i=>{const d=CLASS[i].att.concat(S.present[i]?[true]:[]);return Math.round(100*d.filter(Boolean).length/d.length);};
+const weakest=(ids)=>(ids||Object.keys(S.mastery)).slice().sort((a,b)=>S.mastery[a]-S.mastery[b])[0];
+
+/* ---------- shell ---------- */
+const V={student:{},teacher:{},parent:{}}; const H={}; const A={}; const F={};
+let toastT=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},2600);}
+function openModal(h){const m=$('#modal');m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${h}</div>`;m.hidden=false;}
+function closeModal(){$('#modal').hidden=true;$('#modal').innerHTML='';}
+function touchStudy(){if(S.lastStudy!==TODAY){S.streak=S.lastStudy===iso(addDays(todayD,-1))?S.streak+1:1;S.lastStudy=TODAY;toast('Study streak: '+S.streak+' days');}}
+function award(){BADGES.forEach(b=>{if(!S.badges[b.id]&&b.test()){S.badges[b.id]=TODAY;S.points+=b.pts;toast('Badge unlocked: '+b.name);}});save();}
+function addPoints(n){S.points+=n;}
+function applyResult(t,ok){if(S.mastery[t]!==undefined)S.mastery[t]=clamp(S.mastery[t]+(ok?6:-3),0,100);}
+function needNet(what){if(S.offline){toast(what+' needs internet. Your downloaded lessons still work.');return true;}return false;}
+const avgList=a=>a.reduce((x,y)=>x+y,0)/a.length;
+
+/* shared helpers used by the student dashboard and the parent report */
+function homeworkList(){
+  return HW.map(h=>({id:h.id,subj:h.subj,title:h.title,due:h.due}))
+    .concat(S.uploads.filter(u=>u.kind==='Assignment').map(u=>({id:u.id,subj:u.subj,title:u.title,due:u.due})))
+    .sort((a,b)=>a.due-b.due);
+}
+const dueText=n=>n<0?'Overdue':n===0?'Due today':n===1?'Due tomorrow':'Due in '+n+' days';
+function attDays(i){return CLASS[i].att.map(Boolean).concat(S.present[i]?[true]:[]);}
+
+/* ---------- accounts and login ---------- */
+/* Prototype-grade sign-in: PINs are derived in the page, so this shows the flow but is not secure.
+   A production version needs a server that checks hashed passwords. */
+const SALT='imo-prototype-2026';
+const hs=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;};
+const defaultPin=id=>String(1000+Math.floor(rng(hs(SALT+id))()*9000));
+const ACCOUNTS={
+  student:CLASS.map((c,i)=>({id:c.id,name:c.name,ref:i})),
+  parent:CLASS.map((c,i)=>({id:c.id.replace('SS2-','PAR-'),name:'Parent of '+c.name,ref:i})),
+  teacher:[{id:'TCH-001',name:'Mrs. Adebayo',ref:-1}]
+};
+const pinOf=id=>{try{return localStorage.getItem('imo.pin.'+id)||defaultPin(id);}catch(e){return defaultPin(id);}};
+const ROLEINFO={
+  student:{label:'Student',idLabel:'Student ID',ph:'e.g. SS2-001',help:'Ask your class teacher for a new login slip.'},
+  teacher:{label:'Teacher',idLabel:'Teacher ID',ph:'e.g. TCH-001',help:'Ask the school administrator to reset your PIN.'},
+  parent:{label:'Parent',idLabel:'Parent code',ph:'e.g. PAR-001',help:'Ask your child’s class teacher for a new login slip.'}
+};
+let fails=0,lockUntil=0;
+function renderLogin(){
+  const ri=ROLEINFO[ROLE],demo=ACCOUNTS[ROLE][0];
+  $('#tabs').hidden=true;$('#whoami').textContent='';$('#acctbtn').hidden=true;$('#netbtn').hidden=true;$('#offline-banner').hidden=true;
+  $('#main').innerHTML=`<div class="login"><div class="card"><h2>${esc(ri.label)} login</h2>
+    <p class="muted">Enter your ${esc(ri.idLabel.toLowerCase())} and PIN from your login slip.</p>
+    <form data-form="login">
+      <div class="field"><label for="lid">${esc(ri.idLabel)}</label><input type="text" id="lid" placeholder="${esc(ri.ph)}" autocomplete="username" autocapitalize="characters"></div>
+      <div class="field"><label for="lpin">PIN</label><input type="password" id="lpin" class="pin" inputmode="numeric" maxlength="8" autocomplete="current-password" placeholder="••••"></div>
+      <div id="lerr" class="callout" role="alert" hidden style="margin-bottom:12px;border-color:var(--bad);background:var(--bad-bg)"></div>
+      <button class="btn" type="submit" style="width:100%">Log in</button>
+    </form>
+    <p class="muted" style="margin:12px 0 0"><small>Forgot your PIN? ${esc(ri.help)}</small></p></div>
+    <div class="card flat" style="margin-top:12px"><b>Demo login (prototype only)</b>
+      <p class="muted" style="margin:4px 0 8px">${esc(demo.name)} · ${esc(demo.id)} · PIN <span class="mono">${esc(pinOf(demo.id))}</span></p>
+      <button class="btn sec sm" data-act="fillDemo" data-id="${esc(demo.id)}">Fill in demo login</button></div></div>`;
+}
+F.login=f=>{
+  const now=Date.now(),err=$('#lerr');
+  const show=m=>{err.textContent=m;err.hidden=false;};
+  if(now<lockUntil){show('Too many attempts. Wait '+Math.ceil((lockUntil-now)/1000)+' seconds and try again.');return;}
+  const id=$('#lid').value.trim().toUpperCase(),pin=$('#lpin').value.trim();
+  const acc=ACCOUNTS[ROLE].find(a=>a.id===id);
+  if(!acc||pin!==pinOf(acc.id)){
+    fails++;
+    if(fails>=5){fails=0;lockUntil=now+30000;show('Too many attempts. Wait 30 seconds and try again.');}
+    else show('The ID or PIN is not right. Check your login slip and try again.');
+    return;
+  }
+  fails=0;try{sessionStorage.setItem('imo.sess.'+ROLE,acc.id);}catch(e){}
+  startSession(acc);
+};
+function startSession(acc){
+  ACC=acc;ME=acc.ref;KEY='imo.v2.'+ROLE+'.'+acc.id;
+  S=defaults();
+  try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(defaults(),JSON.parse(raw));}catch(e){}
+  $('#whoami').textContent=acc.name;$('#acctbtn').hidden=false;$('#netbtn').hidden=ROLE!=='student';
+  render();window.scrollTo(0,0);
+}
+A.fillDemo=d=>{$('#lid').value=d.id;$('#lpin').value=pinOf(d.id);};
+A.acct=()=>{
+  openModal(`<h3>${esc(ACC.name)}</h3><p class="muted">${esc(ROLEINFO[ROLE].idLabel)}: ${esc(ACC.id)}</p>
+  <form data-form="chpin"><div class="field"><label for="cp0">Current PIN</label><input type="password" id="cp0" class="pin" inputmode="numeric" maxlength="8" autocomplete="current-password"></div>
+  <div class="field"><label for="cp1">New PIN (4 to 8 digits)</label><input type="password" id="cp1" class="pin" inputmode="numeric" maxlength="8" autocomplete="new-password"></div>
+  <div class="row sp"><div class="row"><button class="btn" type="submit">Change PIN</button><button class="btn ghost" type="button" data-act="close">Cancel</button></div><button class="btn sec" type="button" data-act="logout">Log out</button></div></form>`);
+};
+F.chpin=f=>{
+  const a=$('#cp0').value.trim(),b=$('#cp1').value.trim();
+  if(a!==pinOf(ACC.id)){toast('The current PIN is not right.');return;}
+  if(!/^\d{4,8}$/.test(b)){toast('Use 4 to 8 digits for the new PIN.');return;}
+  try{localStorage.setItem('imo.pin.'+ACC.id,b);}catch(e){toast('This device could not save the new PIN.');return;}
+  closeModal();toast('PIN changed. Use it next time you log in.');
+};
+A.logout=()=>{flush();try{sessionStorage.removeItem('imo.sess.'+ROLE);}catch(e){}closeModal();ACC=null;S=null;ME=-1;KEY='';renderLogin();window.scrollTo(0,0);};
+
+/* ---------- navigation and rendering ---------- */
+const TABS={
+  student:[['home','Home'],['notes','Notes'],['tutor','AI tutor'],['cards','Flashcards'],['quiz','Quizzes'],['learn','Adaptive'],['rewards','Rewards'],['library','Library'],['exams','Exam prep'],['careers','Careers'],['groups','Groups']],
+  teacher:[['overview','Overview'],['content','Content'],['grading','Grading'],['attendance','Attendance'],['accounts','Logins']],
+  parent:[['report','Weekly report']]
+};
+function render(){
+  if(!S){renderLogin();return;}
+  const tabs=TABS[ROLE];
+  if(!tabs.some(t=>t[0]===S.tab))S.tab=tabs[0][0];
+  if(ROLE==='student'){const nb=$('#netbtn');nb.textContent=S.offline?'Offline mode':'Online';nb.setAttribute('aria-pressed',String(S.offline));}
+  const bn=$('#offline-banner');bn.hidden=!(ROLE==='student'&&S.offline);
+  if(!bn.hidden)bn.textContent='Offline mode. Downloaded lessons, notes, flashcards and quizzes work. Activity is queued and syncs when you reconnect.';
+  const tb=$('#tabs');tb.hidden=tabs.length<2;
+  tb.innerHTML=tabs.map(t=>`<button class="tab" data-act="tab" data-t="${t[0]}" ${t[0]===S.tab?'aria-current="page"':''}>${t[1]}</button>`).join('');
+  $('#main').innerHTML=V[ROLE][S.tab]();
+  if(H[S.tab])H[S.tab]();
+}
+document.addEventListener('click',e=>{
+  if(e.target.id==='modal'){closeModal();return;}
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const fn=A[t.dataset.act];if(fn)fn(t.dataset,t,e);
+});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();
+  const fn=F[f.dataset.form];if(fn)fn(f);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+A.close=closeModal;
+A.tab=d=>{S.tab=d.t;save();render();window.scrollTo(0,0);};
+A.net=()=>{S.offline=!S.offline;if(!S.offline&&S.sync>0){toast('Back online. Synced '+S.sync+' queued items.');S.sync=0;}else toast(S.offline?'Offline mode on':'Back online');save();render();};
+function boot(){
+  let sid=null;try{sid=sessionStorage.getItem('imo.sess.'+ROLE);}catch(e){}
+  const acc=sid&&ACCOUNTS[ROLE].find(a=>a.id===sid);
+  if(acc)startSession(acc);else renderLogin();
+}
+
+/* ================= STUDENT: HOME ================= */
+V.student.home=()=>{
+  const wk=weakest(['fractions','linear','quad']);
+  const hw=homeworkList();const pend=hw.filter(h=>!S.hwDone[h.id]).length;
+  const att=attDays(ME);const pct=attPct(ME);
+  const subjP=Object.keys(SUBJECTS).map(s=>[s,Math.round(mAvg(s))]);
+  const overall=Math.round(subjP.reduce((a,b)=>a+b[1],0)/subjP.length);
+  return `
+  <div class="row sp"><div><h2>Good day, ${esc(firstName(ME))}</h2><p class="muted">${esc(fmtDate(todayD))} · ${pend} homework task${pend===1?'':'s'} to do</p></div>
+    <div class="row"><span class="pill brand mono">${S.points} points</span><span class="pill warn mono">${S.streak}-day streak</span></div></div>
+  <div class="callout good"><b>Recommended next:</b> ${esc(TOPICS[wk].n)} is your weakest topic at ${S.mastery[wk]}%.
+    <button class="btn sm" style="margin-left:8px" data-act="learnTopic" data-t="${wk==='quad'?'linear':wk}">Start adaptive practice</button></div>
+  <div class="grid">
+    <div class="card"><h3>Today’s lessons</h3>${SCHEDULE.map(l=>`<div class="item"><div><b>${esc(l.time)} · ${esc(l.subj)}</b><small>${esc(l.topic)} · ${esc(l.room)}</small></div><button class="btn sec sm" data-act="tab" data-t="${l.tab}">Open</button></div>`).join('')}</div>
+    <div class="card"><h3>Homework due</h3>${hw.map(h=>`<div class="item"><div><b style="${S.hwDone[h.id]?'text-decoration:line-through;color:var(--muted)':''}">${esc(h.title)}</b><small>${esc(h.subj)} · ${esc(fmtDate(addDays(todayD,h.due)))}</small></div>
+      <div class="row">${S.hwDone[h.id]?pill('Done','good'):pill(dueText(h.due),h.due<=1?'warn':'')}<button class="btn ghost sm" data-act="hw" data-id="${esc(h.id)}">${S.hwDone[h.id]?'Undo':'Mark done'}</button></div></div>`).join('')}</div>
+    <div class="card"><h3>Upcoming tests</h3>${TESTS.map(t=>`<div class="item"><div><b>${esc(t.title)}</b><small>${esc(t.subj)} · ${esc(fmtDate(addDays(todayD,t.due)))} · ${t.topics.map(k=>TOPICS[k].n).join(', ')}</small></div>
+      <div class="row">${pill('In '+t.due+' days',t.due<=4?'warn':'')}<button class="btn sec sm" data-act="tab" data-t="quiz">Revise</button></div></div>`).join('')}</div>
+    <div class="card"><h3>Attendance record</h3>
+      <div class="row sp" style="margin-bottom:10px"><span class="stat mono">${pct}%</span>${S.present[ME]?pill('Checked in today','good'):`<button class="btn sm" data-act="checkin">Check in to class</button>`}</div>
+      <div class="days" aria-label="Last school days">${att.map((p,i)=>`<span class="day ${p?'p':'a'}" title="${p?'Present':'Absent'}">${p?'P':'A'}</span>`).join('')}</div>
+      <small>Last ${att.length} school days. P = present, A = absent.</small></div>
+    <div class="card" style="grid-column:1/-1"><div class="row sp"><h3>Progress tracker</h3><span class="muted">Overall ${overall}%</span></div>
+      <div class="grid sm">${subjP.map(([s,p])=>`<div><div class="row sp"><b>${esc(s)}</b><span class="mono">${p}%</span></div>${bar(p)}<small>${SUBJECTS[s].map(k=>TOPICS[k].n+' '+S.mastery[k]+'%').join(' · ')}</small></div>`).join('')}</div></div>
+  </div>`;
+};
+A.hw=d=>{S.hwDone[d.id]=!S.hwDone[d.id];if(S.hwDone[d.id]){addPoints(5);touchStudy();award();}save();render();};
+A.checkin=()=>{S.present[ME]='Student ID';if(S.offline)S.sync++;save();toast('Checked in. Your teacher can see it.');render();};
+A.learnTopic=d=>{adInit(d.t);S.tab='learn';save();render();window.scrollTo(0,0);};
+
+/* ================= STUDENT: NOTES ================= */
+let hc=1;let pen={tool:'pen',color:'#0e6b43',size:3};
+const PENCOL=['#13241b','#0e6b43','#1d4ed8','#c2410c'];
+function hlSummary(){
+  const out=[];NOTES.forEach((pg,pi)=>{const h=S.hl['p'+pi]||{};Object.keys(h).sort().forEach(i=>out.push(`<li class="snt h${h[i]}" style="display:block;margin-bottom:6px;cursor:default">${esc(pg.s[i])} <small>Page ${pi+1}</small></li>`));});
+  return out.length?`<ul style="list-style:none;padding:0;margin:0">${out.join('')}</ul>`:'<p class="muted">Tap any sentence above to highlight it. Your highlights collect here for quick revision.</p>';
+}
+function penTools(){
+  return `<button class="chip" data-act="pen" data-k="tool" data-v="pen" aria-pressed="${pen.tool==='pen'}">Pen</button>
+  <button class="chip" data-act="pen" data-k="tool" data-v="eraser" aria-pressed="${pen.tool==='eraser'}">Eraser</button>
+  ${PENCOL.map(c=>`<button class="sw" data-act="pen" data-k="color" data-v="${c}" style="background:${c}" aria-label="Ink ${c}" aria-pressed="${pen.color===c&&pen.tool==='pen'}"></button>`).join('')}
+  ${[2,4,8].map(n=>`<button class="chip" data-act="pen" data-k="size" data-v="${n}" aria-pressed="${pen.size===n}">${n}px</button>`).join('')}`;
+}
+V.student.notes=()=>{
+  const p=S.notePage,pg=NOTES[p],h=S.hl['p'+p]||{};
+  return `
+  <div class="row sp"><h2>Interactive notes</h2><div class="chips">${NOTES.map((n,i)=>`<button class="chip" data-act="npage" data-p="${i}" aria-pressed="${i===p}">Page ${i+1}${S.bm[i]?' · saved':''}</button>`).join('')}</div></div>
+  <div class="grid">
+    <div class="card"><div class="row sp" style="margin-bottom:10px"><h3>Biology: ${esc(pg.t)}</h3>
+      <button class="btn ${S.bm[p]?'':'sec'} sm" data-act="bm">${S.bm[p]?'Bookmarked':'Bookmark page'}</button></div>
+      <div class="row" style="margin-bottom:12px"><small>Highlight with:</small>
+        ${[1,2,3].map(c=>`<button class="sw" data-act="hcol" data-c="${c}" style="background:var(--hl${c})" aria-label="Highlight colour ${c}" aria-pressed="${hc===c}"></button>`).join('')}</div>
+      <p class="note-text">${pg.s.map((s,i)=>`<span class="snt${h[i]?' h'+h[i]:''}" data-act="snt" data-i="${i}" tabindex="0">${esc(s)}</span>`).join(' ')}</p></div>
+    <div class="card"><h3>Handwriting and diagrams</h3>
+      <div class="row" id="pentools" style="margin-bottom:10px">${penTools()}</div>
+      <canvas id="pad" class="pad" width="800" height="440" aria-label="Drawing area for handwritten notes"></canvas>
+      <div class="row sp" style="margin-top:10px"><small>Draw with a finger, stylus or mouse. Saved automatically for this page.</small><button class="btn ghost sm" data-act="clearpad">Clear</button></div></div>
+  </div>
+  <div class="card"><h3>My highlights</h3><div id="hlsum">${hlSummary()}</div></div>`;
+};
+H.notes=()=>{
+  const c=$('#pad');if(!c)return;const x=c.getContext('2d');const paper='#fffdf5';
+  x.fillStyle=paper;x.fillRect(0,0,c.width,c.height);
+  const key='p'+S.notePage;const src=S.draw[key];
+  if(src){const im=new Image();im.onload=()=>x.drawImage(im,0,0);im.src=src;}
+  let down=false,lx=0,ly=0;
+  const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height];};
+  const stroke=(a,b,p,q)=>{x.strokeStyle=pen.tool==='eraser'?paper:pen.color;x.fillStyle=x.strokeStyle;x.lineWidth=pen.tool==='eraser'?pen.size*5:pen.size;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(a,b);x.lineTo(p,q);x.stroke();};
+  c.onpointerdown=e=>{down=true;try{c.setPointerCapture(e.pointerId);}catch(_){}[lx,ly]=pos(e);stroke(lx,ly,lx+0.1,ly+0.1);};
+  c.onpointermove=e=>{if(!down)return;const[p,q]=pos(e);stroke(lx,ly,p,q);lx=p;ly=q;};
+  const up=()=>{if(!down)return;down=false;try{S.draw[key]=c.toDataURL('image/png');}catch(_){}save();};
+  c.onpointerup=up;c.onpointercancel=up;
+};
+A.npage=d=>{S.notePage=Number(d.p);save();render();};
+A.bm=()=>{S.bm[S.notePage]=!S.bm[S.notePage];save();render();};
+A.hcol=d=>{hc=Number(d.c);document.querySelectorAll('[data-act=hcol]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.c)===hc)));};
+A.snt=(d,el)=>{const k='p'+S.notePage;S.hl[k]=S.hl[k]||{};if(S.hl[k][d.i]===hc)delete S.hl[k][d.i];else S.hl[k][d.i]=hc;
+  el.className='snt'+(S.hl[k][d.i]?' h'+S.hl[k][d.i]:'');$('#hlsum').innerHTML=hlSummary();save();};
+A.pen=d=>{pen[d.k]=d.k==='size'?Number(d.v):d.v;if(d.k==='color')pen.tool='pen';$('#pentools').innerHTML=penTools();};
+A.clearpad=()=>{const c=$('#pad');const x=c.getContext('2d');x.fillStyle='#fffdf5';x.fillRect(0,0,c.width,c.height);delete S.draw['p'+S.notePage];save();};
+
+/* ================= STUDENT: AI TUTOR ================= */
+const svgT=(vb,inner)=>`<svg viewBox="${vb}" role="img" style="width:100%;max-width:380px;font-family:var(--font-body);font-size:12px" fill="none">${inner}</svg>`;
+const KB={
+ photo:{title:'Photosynthesis',kw:['photosynthesis','chlorophyll','chloroplast'],
+  simple:'Plants make their own food using sunlight. A leaf takes in carbon dioxide from the air and water from the soil. Using light energy, it turns them into glucose (a sugar) and releases oxygen.',
+  detail:'Photosynthesis happens in chloroplasts, where chlorophyll absorbs light. Light energy splits water, and the hydrogen is used to turn carbon dioxide into glucose. Oxygen is released through the stomata. Word equation: carbon dioxide + water → glucose + oxygen. Glucose is used for respiration, stored as starch, or used to build cellulose.',
+  diagram:()=>svgT('0 0 360 190',`<circle cx="40" cy="38" r="20" fill="#f5b700"/><g stroke="#f5b700" stroke-width="3"><path d="M40 6v8M40 62v8M8 38h8M64 38h8M17 15l6 6M57 55l6 6M63 15l-6 6M17 61l6-6"/></g>
+   <path d="M120 100 C150 40 250 40 290 100 C250 160 150 160 120 100Z" fill="#43a35f" stroke="#2c7a43" stroke-width="2"/><path d="M125 100H285" stroke="#2c7a43" stroke-width="2"/>
+   <path d="M60 60 L130 90" stroke="#f5b700" stroke-width="3" stroke-dasharray="5 4"/>
+   <path d="M20 118 H105" stroke="var(--ink)" stroke-width="2"/><path d="M99 112l8 6-8 6" stroke="var(--ink)" stroke-width="2"/><text x="14" y="138" fill="var(--ink)">CO₂ in</text>
+   <path d="M205 185 V150" stroke="var(--ink)" stroke-width="2"/><path d="M199 157l6-8 6 8" stroke="var(--ink)" stroke-width="2"/><text x="170" y="184" fill="var(--ink)">Water up</text>
+   <path d="M295 100 H350" stroke="var(--ink)" stroke-width="2"/><path d="M344 94l8 6-8 6" stroke="var(--ink)" stroke-width="2"/><text x="300" y="86" fill="var(--ink)">O₂ out</text>
+   <text x="172" y="98" fill="#fff" font-weight="600">Glucose</text>`),
+  quiz:[{q:'Which gas do plants take in during photosynthesis?',o:['Oxygen','Carbon dioxide','Nitrogen','Hydrogen'],a:1,e:'Carbon dioxide enters through the stomata.'},
+        {q:'Where does photosynthesis mainly take place?',o:['Mitochondria','Chloroplasts','Nucleus','Root hairs'],a:1,e:'Chloroplasts contain chlorophyll.'},
+        {q:'Which gas is released as a by-product?',o:['Oxygen','Carbon dioxide','Methane','Steam'],a:0,e:'Oxygen leaves through the stomata.'}]},
+ fractions:{title:'Fractions',kw:['fraction','denominator','numerator'],
+  simple:'A fraction shows part of a whole. The bottom number (denominator) says how many equal parts the whole is cut into. The top number (numerator) says how many parts you have. To add fractions, the bottom numbers must match first.',
+  detail:'To add 1/2 + 1/3, find a common denominator: 6. Convert the fractions to 3/6 + 2/6. Now add the tops and keep the bottom: 5/6. Simplify at the end by dividing the top and bottom by their highest common factor.',
+  diagram:()=>svgT('0 0 360 150',`<text x="8" y="16" fill="var(--ink)">1/2 = 3/6</text>${[0,1,2,3,4,5].map(i=>`<rect x="${8+i*50}" y="22" width="46" height="20" rx="3" fill="${i<3?'var(--brand)':'var(--surface)'}" stroke="var(--line)"/>`).join('')}
+   <text x="8" y="68" fill="var(--ink)">1/3 = 2/6</text>${[0,1,2,3,4,5].map(i=>`<rect x="${8+i*50}" y="74" width="46" height="20" rx="3" fill="${i<2?'#d9a400':'var(--surface)'}" stroke="var(--line)"/>`).join('')}
+   <text x="8" y="120" fill="var(--ink)">Together = 5/6</text>${[0,1,2,3,4,5].map(i=>`<rect x="${8+i*50}" y="126" width="46" height="20" rx="3" fill="${i<3?'var(--brand)':i<5?'#d9a400':'var(--surface)'}" stroke="var(--line)"/>`).join('')}`),
+  quiz:[{q:'What is 1/4 + 2/4?',o:['3/8','3/4','2/4','1/2'],a:1,e:'The denominators match, so add the tops: 1 + 2 = 3, giving 3/4.'},
+        {q:'Which fraction is the biggest?',o:['1/3','1/2','1/5','1/6'],a:1,e:'With the same top number, a smaller bottom number means bigger pieces.'},
+        {q:'Simplify 6/8.',o:['2/3','3/4','4/5','1/2'],a:1,e:'Divide the top and bottom by 2.'}]},
+ newton:{title:'Newton’s laws of motion',kw:['newton','force','acceleration','inertia'],
+  simple:'Newton’s laws describe how forces move things. First law: an object keeps doing what it is doing unless a force acts on it. Second law: a bigger force gives a bigger acceleration, and a heavier object accelerates less (F = ma). Third law: every action has an equal and opposite reaction.',
+  detail:'Force is measured in newtons (N). One newton is the force that gives a 1 kg mass an acceleration of 1 m/s². Friction is a force that opposes motion, which is why a rolling ball slows down. For the third law, the two forces act on different objects, so they do not cancel each other.',
+  diagram:()=>svgT('0 0 360 150',`<line x1="10" y1="110" x2="350" y2="110" stroke="var(--ink)" stroke-width="2"/><rect x="130" y="62" width="90" height="48" rx="4" fill="var(--brand)"/><text x="152" y="91" fill="var(--brand-ink)" font-weight="600">m = 5 kg</text>
+   <path d="M225 86 H320" stroke="var(--ink)" stroke-width="3"/><path d="M312 78l10 8-10 8" stroke="var(--ink)" stroke-width="3"/><text x="260" y="76" fill="var(--ink)">Force F</text>
+   <path d="M125 100 H60" stroke="#c2410c" stroke-width="3"/><path d="M68 92l-10 8 10 8" stroke="#c2410c" stroke-width="3"/><text x="60" y="90" fill="#c2410c">Friction</text>
+   <text x="10" y="140" fill="var(--ink)">F = m × a</text>`),
+  quiz:[{q:'A 5 kg object accelerates at 2 m/s². What is the force?',o:['2.5 N','7 N','10 N','3 N'],a:2,e:'F = ma = 5 × 2 = 10 N.'},
+        {q:'Which law says action and reaction are equal and opposite?',o:['First','Second','Third','Law of gravity'],a:2,e:'That is Newton’s third law.'},
+        {q:'A rolling ball stops because of friction. Which law explains why it would otherwise keep rolling?',o:['First','Second','Third','Ohm’s law'],a:0,e:'The first law: an object keeps moving unless a force acts.'}]},
+ quad:{title:'Quadratic equations',kw:['quadratic','factorise','factorize','roots'],
+  simple:'A quadratic equation has an x² term, like x² − 5x + 6 = 0, and can have up to two answers. To solve it by factorising, find two numbers that multiply to 6 and add to −5. They are −2 and −3, so (x − 2)(x − 3) = 0, and x = 2 or x = 3.',
+  detail:'If factorising is hard, use the formula x = (−b ± √(b² − 4ac)) ÷ 2a. The part under the root, b² − 4ac, is the discriminant. If it is positive there are two real roots, if zero there is one, and if negative there are none.',
+  diagram:()=>{const pts=[];for(let x=0.4;x<=4.61;x+=0.1){const y=(x-2)*(x-3);pts.push((30+x*65).toFixed(1)+','+(100-y*55).toFixed(1));}
+   return svgT('0 0 360 170',`<line x1="20" y1="100" x2="345" y2="100" stroke="var(--muted)"/><line x1="30" y1="10" x2="30" y2="160" stroke="var(--muted)"/><polyline points="${pts.join(' ')}" stroke="var(--brand)" stroke-width="3" fill="none"/>
+   <circle cx="160" cy="100" r="5" fill="#c2410c"/><circle cx="225" cy="100" r="5" fill="#c2410c"/><text x="150" y="120" fill="var(--ink)">x = 2</text><text x="215" y="120" fill="var(--ink)">x = 3</text><text x="240" y="30" fill="var(--ink)">y = x² − 5x + 6</text>`);},
+  quiz:[{q:'What are the roots of x² − 5x + 6 = 0?',o:['2 and 3','−2 and −3','1 and 6','5 and 1'],a:0,e:'(x − 2)(x − 3) = 0.'},
+        {q:'What is the maximum number of roots of a quadratic equation?',o:['1','2','3','4'],a:1,e:'The highest power is 2, so at most two roots.'},
+        {q:'Which of these is a quadratic equation?',o:['2x + 1 = 0','x² + 3x = 0','x³ = 8','1/x = 2'],a:1,e:'It has an x² term and no higher power.'}]},
+ acids:{title:'Acids and bases',kw:['acid','base','alkali','ph '],
+  simple:'Acids taste sour and turn blue litmus red. Bases feel soapy and turn red litmus blue. The pH scale runs from 0 to 14: below 7 is acidic, exactly 7 is neutral, and above 7 is alkaline.',
+  detail:'Acids release hydrogen ions (H⁺) in water, and bases accept them or release hydroxide ions (OH⁻). When an acid reacts with a base they form a salt and water, which is called neutralisation. Strong acids have a pH close to 0 and strong alkalis close to 14.',
+  diagram:()=>svgT('0 0 360 110',`<defs><linearGradient id="phg" x1="0" x2="1"><stop offset="0" stop-color="#e5383b"/><stop offset=".2" stop-color="#f77f00"/><stop offset=".4" stop-color="#fcbf49"/><stop offset=".5" stop-color="#90be6d"/><stop offset=".7" stop-color="#43aa8b"/><stop offset=".85" stop-color="#277da1"/><stop offset="1" stop-color="#6a4c93"/></linearGradient></defs>
+   <rect x="15" y="30" width="330" height="26" rx="6" fill="url(#phg)"/><text x="15" y="76" fill="var(--ink)">0</text><text x="176" y="76" fill="var(--ink)">7</text><text x="332" y="76" fill="var(--ink)">14</text>
+   <text x="15" y="20" fill="var(--ink)">Acidic</text><text x="152" y="20" fill="var(--ink)">Neutral</text><text x="290" y="20" fill="var(--ink)">Alkaline</text><text x="15" y="100" fill="var(--muted)">Lemon juice about 2 · Pure water 7 · Soap solution about 10</text>`),
+  quiz:[{q:'What is the pH of pure water?',o:['0','7','14','10'],a:1,e:'Pure water is neutral.'},
+        {q:'What does blue litmus do in acid?',o:['Stays blue','Turns red','Turns green','Disappears'],a:1,e:'Acids turn blue litmus red.'},
+        {q:'Which of these is a base?',o:['Lemon juice','Vinegar','Soap solution','Cola'],a:2,e:'Soap solution is alkaline.'}]}
+};
+let chat=[{who:'bot',html:'Hi! Ask me to explain any topic, simplify it, or quiz you. Try one of the suggestions below.'}];
+let lastTopic=null;const tqa={};
+function botHTML(m,idx){
+  if(m.html)return m.html;
+  const k=KB[m.topic];
+  let h=`<b>${esc(k.title)}</b><p style="margin-top:4px">${esc(m.mode==='detail'?k.detail:k.simple)}</p>${k.diagram()}`;
+  if(m.quiz){h+=`<p><b>Check yourself</b></p>`+k.quiz.map((q,qi)=>{const key=idx+'-'+qi;const sel=tqa[key];
+    return `<p style="margin:10px 0 0"><b>${qi+1}. ${esc(q.q)}</b></p>`+q.o.map((o,oi)=>`<button class="opt ${sel===undefined?'':oi===q.a?'ok':oi===sel?'no':''}" data-act="tqa" data-k="${key}" data-o="${oi}" ${sel!==undefined?'disabled':''}>${esc(o)}</button>`).join('')+(sel!==undefined?`<p class="muted" style="margin:6px 0 0">${sel===q.a?'Correct. ':'Not quite. '}${esc(q.e)}</p>`:'');}).join('');}
+  h+=`<div class="chips" style="margin-top:12px"><button class="chip" data-act="tfollow" data-m="simple" data-t="${m.topic}">Explain simpler</button><button class="chip" data-act="tfollow" data-m="detail" data-t="${m.topic}">More detail</button><button class="chip" data-act="tfollow" data-m="quiz" data-t="${m.topic}">Quiz me</button></div>`;
+  return h;
+}
+const chatHTML=()=>chat.map((m,i)=>`<div class="msg ${m.who==='me'?'me':'bot'}">${m.who==='me'?esc(m.t):botHTML(m,i)}</div>`).join('');
+function refreshChat(){const c=$('#chat');if(c){c.innerHTML=chatHTML();c.scrollTop=c.scrollHeight;}}
+function findTopic(q){q=q.toLowerCase()+' ';for(const k in KB)if(KB[k].kw.some(w=>q.includes(w)))return k;return null;}
+function ask(q){
+  q=q.trim();if(!q||needNet('The AI tutor'))return;
+  chat.push({who:'me',t:q});const low=q.toLowerCase();
+  let topic=findTopic(q),mode='simple',quiz=true;
+  if(/simpl|easier|eli5|don.t understand/.test(low)){topic=topic||lastTopic;quiz=false;}
+  else if(/detail|deeper|advanced|more about/.test(low)){mode='detail';topic=topic||lastTopic;quiz=false;}
+  if(/quiz|practice|test me/.test(low)){topic=topic||lastTopic;quiz=true;}
+  if(!topic)chat.push({who:'bot',html:'In this demo I can explain photosynthesis, fractions, Newton’s laws, quadratic equations, and acids and bases. In the full app the tutor connects to an AI model, so it can answer questions on any topic in your syllabus.'});
+  else{lastTopic=topic;chat.push({who:'bot',topic,mode,quiz});}
+  touchStudy();save();refreshChat();
+}
+V.student.tutor=()=>`
+  <div><h2>AI study assistant</h2><p class="muted">Ask for an explanation, a simpler version, or practice questions.</p></div>
+  <div class="card"><div class="chat" id="chat">${chatHTML()}</div>
+    <div class="chips" style="margin:14px 0 10px">${['Explain photosynthesis','Explain fractions simply',"What is Newton's second law?",'How do I solve a quadratic equation?','Explain acids and bases'].map(s=>`<button class="chip" data-act="ask" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+    <form data-form="tutor" class="row" style="flex-wrap:nowrap"><input type="text" id="tq" placeholder="Type a question, for example: Explain photosynthesis" autocomplete="off" aria-label="Ask the study assistant"><button class="btn" type="submit">Ask</button></form></div>`;
+H.tutor=()=>{const c=$('#chat');if(c)c.scrollTop=c.scrollHeight;};
+F.tutor=f=>{const i=$('#tq');const v=i.value;i.value='';ask(v);};
+A.ask=d=>ask(d.q);
+A.tfollow=d=>ask(d.m==='simple'?`Explain ${KB[d.t].title} more simply`:d.m==='detail'?`Give me more detail on ${KB[d.t].title}`:`Quiz me on ${KB[d.t].title}`);
+A.tqa=d=>{if(tqa[d.k]!==undefined)return;tqa[d.k]=Number(d.o);const[mi,qi]=d.k.split('-').map(Number);const ok=Number(d.o)===KB[chat[mi].topic].quiz[qi].a;if(ok)addPoints(5);touchStudy();award();save();refreshChat();};
+A.tutorTopic=d=>{S.tab='tutor';save();render();ask('Explain '+TOPICS[d.t].n);};
+
+/* ================= STUDENT: FLASHCARDS ================= */
+const INT=[0,0,1,3,7,14];let flip=false;
+const intLabel=n=>n===0?'today':n===1?'1 day':n+' days';
+V.student.cards=()=>{
+  const decks=['All'].concat([...new Set(S.cards.map(c=>c.deck))]);
+  const inDeck=c=>S.deck==='All'||c.deck===S.deck;
+  const due=S.cards.filter(c=>inDeck(c)&&c.due<=S.day).sort((a,b)=>a.due-b.due||a.last-b.last);
+  const cur=due[0];const pool=S.cards.filter(inDeck);
+  const boxes=[1,2,3,4,5].map(b=>`<span><b>${pool.filter(c=>c.box===b).length}</b>Box ${b}</span>`).join('');
+  const nextDue=pool.length?Math.min(...pool.map(c=>c.due))-S.day:0;
+  let study;
+  if(!cur)study=`<div class="flash" style="cursor:default"><div><div class="t">All caught up</div><p class="muted">${pool.length?`Your next card is due in ${Math.max(nextDue,1)} day${nextDue>1?'s':''}.`:'This deck has no cards yet.'}</p><button class="btn" data-act="nextday">Advance one study day (demo)</button></div></div>`;
+  else{const b=cur.box;study=`<div class="flash" data-act="flip" tabindex="0" role="button" aria-label="Flip card"><div><small>${esc(cur.deck)} · ${cur.by==='teacher'?'Teacher deck':'My card'}</small><div class="t" style="margin-top:8px">${esc(flip?cur.back:cur.front)}</div><small>${flip?'Answer':'Tap to reveal the answer'}</small></div></div>
+    ${flip?`<div class="grid sm" style="margin-top:10px">${[['again','Again',0],['hard','Hard',1],['good','Good',INT[Math.min(5,b+1)]],['easy','Easy',INT[Math.min(5,b+2)]]].map(r=>`<button class="btn ${r[0]==='again'?'ghost':'sec'}" data-act="rate" data-id="${cur.id}" data-r="${r[0]}">${r[1]}<br><small>${intLabel(r[2])}</small></button>`).join('')}</div>`:''}`;}
+  return `<div class="row sp"><div><h2>Flashcards and revision</h2><p class="muted">Cards you find hard come back sooner. Easy ones are spaced further apart.</p></div><span class="pill brand">Study day ${S.day+1}</span></div>
+  <div class="chips">${decks.map(d=>`<button class="chip" data-act="deck" data-d="${esc(d)}" aria-pressed="${S.deck===d}">${esc(d)}</button>`).join('')}</div>
+  <div class="grid"><div class="card"><div class="row sp" style="margin-bottom:10px"><h3>${due.length} card${due.length===1?'':'s'} due</h3><button class="btn ghost sm" data-act="nextday">Next study day</button></div>${study}</div>
+  <div class="stack"><div class="card"><h3>Spaced repetition boxes</h3><div class="boxes">${boxes}</div><small>Cards move up a box each time you remember them.</small></div>
+  <div class="card"><h3>Make a flashcard</h3><form data-form="card">
+    <div class="field"><label for="cdeck">Deck</label><input type="text" id="cdeck" list="decklist" placeholder="Choose or type a deck name" value="${S.deck==='All'?'':esc(S.deck)}"><datalist id="decklist">${decks.filter(d=>d!=='All').map(d=>`<option value="${esc(d)}">`).join('')}</datalist></div>
+    <div class="field"><label for="cfront">Front</label><input type="text" id="cfront" placeholder="Question or term"></div>
+    <div class="field"><label for="cback">Back</label><input type="text" id="cback" placeholder="Answer"></div>
+    <button class="btn" type="submit">Add card</button></form></div></div></div>`;
+};
+A.flip=()=>{flip=!flip;render();};
+A.deck=d=>{S.deck=d.d;flip=false;save();render();};
+A.nextday=()=>{S.day++;flip=false;toast('Study day '+(S.day+1)+'. Cards due have been refreshed.');save();render();};
+A.rate=d=>{const c=S.cards.find(x=>x.id===d.id);if(!c)return;
+  if(d.r==='again'){c.box=1;c.due=S.day;}else if(d.r==='hard'){c.due=S.day+1;}
+  else{c.box=Math.min(5,c.box+(d.r==='easy'?2:1));c.due=S.day+INT[c.box];}
+  S.reviews++;c.last=S.reviews;addPoints(2);touchStudy();flip=false;if(S.offline)S.sync++;award();render();};
+F.card=f=>{const deck=$('#cdeck').value.trim(),fr=$('#cfront').value.trim(),bk=$('#cback').value.trim();
+  if(!deck||!fr||!bk){toast('Fill in the deck, front and back.');return;}
+  S.cards.push({id:'u'+Date.now(),deck,by:'me',front:fr,back:bk,box:1,due:S.day,last:0});S.deck=deck;save();toast('Card added to '+deck);render();};
+
+/* ================= STUDENT: QUIZZES ================= */
+let qz=null,qsub='All';
+V.student.quiz=()=>{
+  if(qz&&qz.done)return quizResult();
+  if(qz)return quizRun();
+  const subs=['All'].concat(Object.keys(SUBJECTS));
+  const tqs=S.tq;
+  return `<div><h2>Quiz and practice centre</h2><p class="muted">Questions are generated from the question bank. Multiple-choice and fill-in-the-gap answers are marked instantly, and short answers are checked for key ideas.</p></div>
+  <div class="card"><h3>Practice quiz</h3><div class="chips" style="margin-bottom:12px">${subs.map(s=>`<button class="chip" data-act="qsub" data-s="${esc(s)}" aria-pressed="${qsub===s}">${esc(s)}</button>`).join('')}</div>
+  <button class="btn" data-act="qstart">Start a 5-question quiz</button></div>
+  ${tqs.length?`<div class="card"><h3>Quizzes from your teacher</h3>${tqs.map(t=>`<div class="item"><div><b>${esc(t.title)}</b><small>${esc(t.subj)} · ${t.qs.length} question${t.qs.length===1?'':'s'}</small></div><button class="btn sec sm" data-act="qteach" data-id="${t.id}">Start</button></div>`).join('')}</div>`:''}`;
+};
+A.qsub=d=>{qsub=d.s;render();};
+A.qstart=()=>{
+  let pool=QB.filter(q=>qsub==='All'||q.s===qsub);const pick=[];const want=['mcq','gap','short','mcq','gap'];
+  shuffle(pool);want.forEach(ty=>{const q=pool.find(x=>x.ty===ty&&!pick.includes(x));if(q)pick.push(q);});
+  pool.forEach(q=>{if(pick.length<5&&!pick.includes(q))pick.push(q);});
+  qz={title:qsub==='All'?'Mixed practice quiz':qsub+' practice quiz',items:pick,ans:[],i:0,done:false};render();window.scrollTo(0,0);
+};
+A.qteach=d=>{const t=S.tq.find(x=>x.id===d.id);if(!t)return;qz={title:t.title,items:t.qs.map(q=>({s:t.subj,t:'teacher',ty:'mcq',q:q.q,o:q.o,a:q.a,e:'Marked by your teacher’s answer key.'})),ans:[],i:0,done:false};render();};
+function quizRun(){
+  const it=qz.items[qz.i],a=qz.ans[qz.i];const n=qz.items.length;
+  let input='';
+  if(it.ty==='mcq')input=it.o.map((o,oi)=>`<button class="opt ${a===oi?'ok':''}" data-act="qpick" data-o="${oi}">${'ABCD'[oi]}. ${esc(o)}</button>`).join('');
+  else if(it.ty==='gap')input=`<input type="text" id="qin" placeholder="Type your answer" value="${esc(a||'')}" autocomplete="off" aria-label="Your answer">`;
+  else input=`<textarea id="qin" placeholder="Write one or two sentences" aria-label="Your answer">${esc(a||'')}</textarea>`;
+  return `<div class="row sp"><h2>${esc(qz.title)}</h2><span class="pill">${qz.i+1} of ${n}</span></div>
+  <div class="card"><div class="row" style="margin-bottom:8px">${pill(it.s,'brand')}${pill({mcq:'Multiple choice',gap:'Fill in the gap',short:'Short answer'}[it.ty])}</div>
+  <h3 style="margin-bottom:12px;font-size:1.15rem">${esc(it.q)}</h3>${input}
+  <div class="row sp" style="margin-top:16px"><button class="btn ghost" data-act="qquit">Quit</button><button class="btn" data-act="qnext">${qz.i===n-1?'Finish quiz':'Next question'}</button></div></div>`;
+}
+A.qpick=d=>{qz.ans[qz.i]=Number(d.o);render();};
+A.qquit=()=>{qz=null;render();};
+A.qnext=()=>{
+  const el=$('#qin');if(el)qz.ans[qz.i]=el.value;
+  if(qz.i<qz.items.length-1){qz.i++;render();window.scrollTo(0,0);return;}
+  const res=qz.items.map((it,i)=>grade(it,qz.ans[i]));
+  const tally={};res.forEach((ok,i)=>{const t=qz.items[i].t;tally[t]=tally[t]||[0,0];tally[t][1]++;if(ok)tally[t][0]++;applyResult(t,ok);});
+  const c=res.filter(Boolean).length;addPoints(c*10);S.quizzes++;touchStudy();if(S.offline)S.sync++;
+  qz.done=true;qz.res=res;qz.tally=tally;award();render();window.scrollTo(0,0);
+};
+function quizResult(){
+  const n=qz.items.length,c=qz.res.filter(Boolean).length,p=Math.round(100*c/n);
+  const weak=Object.keys(qz.tally).filter(t=>TOPICS[t]&&qz.tally[t][0]/qz.tally[t][1]<0.6);
+  const shown=it=>it.ty==='mcq'?it.o[it.a]:it.ty==='gap'?it.a[0]:it.e;
+  return `<div class="row sp"><h2>Quiz results</h2><button class="btn sec" data-act="qquit">Back to quizzes</button></div>
+  <div class="grid"><div class="card"><div class="stat mono">${c} / ${n}</div><p class="muted" style="margin:6px 0 10px">${p}% · ${GRADE(p)} equivalent · +${c*10} points</p>${bar(p)}</div>
+  <div class="card"><h3>Weak areas and revision plan</h3>${weak.length?weak.map(t=>`<div class="item"><div><b>${esc(TOPICS[t].n)}</b><small>${qz.tally[t][0]} of ${qz.tally[t][1]} correct</small></div>
+    ${t==='fractions'||t==='linear'?`<button class="btn sm" data-act="learnTopic" data-t="${t}">Adaptive practice</button>`:`<button class="btn sm" data-act="tutorTopic" data-t="${t}">Ask the tutor</button>`}</div>`).join(''):'<p>No weak areas in this quiz. Try another subject to keep your streak going.</p>'}</div></div>
+  <div class="card"><h3>Review your answers</h3>${qz.items.map((it,i)=>`<div class="item" style="align-items:flex-start"><div><b>${i+1}. ${esc(it.q)}</b><small>Your answer: ${esc(it.ty==='mcq'?(qz.ans[i]===undefined?'(blank)':it.o[qz.ans[i]]):(qz.ans[i]||'(blank)'))}${qz.res[i]?'':' · Correct: '+esc(shown(it))}</small><small>${esc(it.e)}</small></div>${pill(qz.res[i]?'Correct':'Review',qz.res[i]?'good':'bad')}</div>`).join('')}</div>`;
+}
+
+/* ================= STUDENT: ADAPTIVE LEARNING ================= */
+const fracBar=(n,d)=>{let s='';const w=240/d;for(let i=0;i<d;i++)s+=`<rect x="${(i*w+1).toFixed(1)}" y="1" width="${(w-2).toFixed(1)}" height="22" rx="3" fill="${i<n?'var(--brand)':'var(--surface2)'}" stroke="var(--line)"/>`;return `<svg class="fbar" viewBox="0 0 242 24" role="img" aria-label="${n} of ${d} parts shaded">${s}</svg>`;};
+const rowBar=(l,n,d)=>`<div class="row" style="gap:12px;margin:6px 0"><span class="mono" style="width:62px">${l}</span>${fracBar(n,d)}</div>`;
+const LESSONS={
+ fractions:{
+  1:{title:'Level 1: Adding fractions with the same denominator',body:'When the bottom numbers match, the pieces are the same size. You only add the tops (numerators) and keep the bottom (denominator) the same.',ex:`<p><b>Example:</b> 2/7 + 3/7</p>${rowBar('2/7',2,7)}${rowBar('3/7',3,7)}${rowBar('= 5/7',5,7)}`},
+  2:{title:'Level 2: Different denominators',body:'Different bottom numbers mean different piece sizes. First change both fractions so they share a common denominator, then add the tops.',ex:`<p><b>Example:</b> 1/2 + 1/3. The common denominator is 6, so 1/2 = 3/6 and 1/3 = 2/6.</p>${rowBar('3/6',3,6)}${rowBar('2/6',2,6)}${rowBar('= 5/6',5,6)}`},
+  3:{title:'Level 3: Fraction word problems',body:'Read the story, work out which fractions to add, then use 1 (the whole) to find what is left over.',ex:`<p><b>Example:</b> Ada eats 1/4 of a cake and Tunde eats 1/3. Together 3/12 + 4/12 = 7/12. What is left: 12/12 − 7/12 = 5/12.</p>${rowBar('Eaten',7,12)}${rowBar('Left',5,12)}`}},
+ linear:{
+  1:{title:'Level 1: One-step equations (adding)',body:'An equation is a balance. Whatever you do to one side you must do to the other. To undo “+ a”, subtract a from both sides.',ex:'<p><b>Example:</b> x + 4 = 9<br>Subtract 4 from both sides: x = 9 − 4 = 5.</p>'},
+  2:{title:'Level 2: One-step equations (multiplying)',body:'To undo multiplication, divide both sides by the number in front of x.',ex:'<p><b>Example:</b> 3x = 21<br>Divide both sides by 3: x = 7.</p>'},
+  3:{title:'Level 3: Two-step equations',body:'Undo the adding or subtracting first, then undo the multiplying.',ex:'<p><b>Example:</b> 2x + 6 = 14<br>Subtract 6: 2x = 8.<br>Divide by 2: x = 4.</p>'}}
+};
+function genQ(t,L){
+  if(t==='fractions'){
+    if(L===1){const d=ri(4,9),a=ri(1,d-3),b=ri(1,d-a-1);return{q:`${a}/${d} + ${b}/${d} = ?`,kind:'frac',ans:[a+b,d],hint:`The denominators match (${d}), so add the tops: ${a} + ${b} = ${a+b}. The answer is ${a+b}/${d}.`};}
+    if(L===2){let b,d;do{b=ri(2,6);d=ri(2,6);}while(b===d);const a=ri(1,b-1),c=ri(1,d-1);return{q:`${a}/${b} + ${c}/${d} = ?`,kind:'frac',ans:[a*d+c*b,b*d],hint:`Common denominator: ${b} × ${d} = ${b*d}. Convert: ${a*d}/${b*d} + ${c*b}/${b*d} = ${a*d+c*b}/${b*d}.`};}
+    const b=ri(3,8),d=ri(3,8);return{q:`Ada ate 1/${b} of a cake and Tunde ate 1/${d} of the same cake. What fraction of the cake is left?`,kind:'frac',ans:[b*d-b-d,b*d],hint:`Add what was eaten: 1/${b} + 1/${d} = ${b+d}/${b*d}. Subtract from the whole: ${b*d}/${b*d} − ${b+d}/${b*d} = ${b*d-b-d}/${b*d}.`};
+  }
+  if(L===1){const a=ri(1,9),x=ri(2,15);return{q:`x + ${a} = ${x+a}. Find x.`,kind:'num',ans:x,hint:`Subtract ${a} from both sides: x = ${x+a} − ${a} = ${x}.`};}
+  if(L===2){const a=ri(2,9),x=ri(2,12);return{q:`${a}x = ${a*x}. Find x.`,kind:'num',ans:x,hint:`Divide both sides by ${a}: x = ${a*x} ÷ ${a} = ${x}.`};}
+  const a=ri(2,9),x=ri(1,12),b=ri(1,15);return{q:`${a}x + ${b} = ${a*x+b}. Find x.`,kind:'num',ans:x,hint:`Subtract ${b} from both sides: ${a}x = ${a*x}. Then divide by ${a}: x = ${x}.`};
+}
+function checkAns(q,inp){
+  inp=String(inp).trim();if(!inp)return false;
+  if(q.kind==='num')return Number(inp.replace(/^x\s*=\s*/i,''))===q.ans;
+  const m=inp.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+  if(m){const n=Number(m[1]),d=Number(m[2]);return d!==0&&n*q.ans[1]===q.ans[0]*d;}
+  const v=Number(inp);return !isNaN(v)&&Math.abs(v-q.ans[0]/q.ans[1])<0.005;
+}
+const showAns=q=>{if(q.kind==='num')return String(q.ans);const g=gcd(q.ans[0],q.ans[1]);const n=q.ans[0]/g,d=q.ans[1]/g;return d===1?String(n):n+'/'+d;};
+let ad={topic:null};
+function adInit(t){const m=S.mastery[t];ad={topic:t,phase:'learn',level:m<40?1:m<65?2:3,i:0,total:5,right:0,streak:0,q:null,fb:null,startM:m};}
+V.student.learn=()=>{
+  if(!ad.topic)adInit(weakest(['fractions','linear']));
+  const gt=['fractions','linear'],t=ad.topic,m=S.mastery[t];
+  const steps=['Lesson','Practice','Progress check'];const si=ad.phase==='learn'?0:ad.phase==='practice'?1:2;
+  let body='';
+  if(ad.phase==='learn'){const L=LESSONS[t][ad.level];
+    body=`<div class="card"><h3>${esc(L.title)}</h3><p>${esc(L.body)}</p><div class="card flat">${L.ex}</div><div style="margin-top:14px"><button class="btn" data-act="adStart">Start practice</button></div></div>`;}
+  else if(ad.phase==='practice'){
+    const q=ad.q;const fb=ad.fb;
+    body=`<div class="card"><div class="row sp" style="margin-bottom:8px"><span class="pill brand">Level ${ad.level} of 3</span><span class="pill">Question ${ad.i+1} of ${ad.total}</span></div>
+      <h3 style="font-size:1.2rem;margin-bottom:12px">${esc(q.q)}</h3>
+      <form data-form="adans" class="row" style="flex-wrap:nowrap"><input type="text" id="adin" placeholder="${q.kind==='frac'?'Answer as a fraction, e.g. 5/6':'Your answer'}" autocomplete="off" ${fb?'disabled':''} aria-label="Your answer"><button class="btn" type="submit" ${fb?'disabled':''}>Check</button></form>
+      ${fb?`<div class="callout ${fb.ok?'good':''}" style="margin-top:12px"><b>${fb.ok?'Correct.':'Not quite. The answer is '+esc(showAns(q))+'.'}</b> ${fb.ok?'':esc(q.hint)}${fb.note?`<br><small>${esc(fb.note)}</small>`:''}</div><div style="margin-top:12px"><button class="btn" data-act="adNext">${ad.i+1>=ad.total?'See progress check':'Next question'}</button></div>`:''}</div>`;}
+  else{const acc=Math.round(100*ad.right/ad.total);
+    body=`<div class="card"><h3>Progress check</h3><div class="stat mono">${ad.right} / ${ad.total}</div><p class="muted" style="margin:6px 0 12px">Mastery of ${esc(TOPICS[t].n)}: ${ad.startM}% → ${m}%</p>${bar(m)}
+      <p style="margin-top:12px">${acc>=80?'Strong work. You are ready to move on to the next topic.':acc>=50?'Good progress. One more round will lock this in.':'This topic needs more time. The next round starts with simpler steps and more examples.'}</p>
+      <div class="row"><button class="btn" data-act="adAgain">Practise again</button>${gt.filter(x=>x!==t).map(x=>`<button class="btn sec" data-act="learnTopic" data-t="${x}">Try ${esc(TOPICS[x].n)}</button>`).join('')}</div></div>`;}
+  return `<div><h2>Adaptive learning</h2><p class="muted">The difficulty changes as you answer. Get two right in a row to level up. A mistake moves you back to simpler questions with a worked hint.</p></div>
+  <div class="chips">${gt.map(x=>`<button class="chip" data-act="learnTopic" data-t="${x}" aria-pressed="${t===x}">${esc(TOPICS[x].n)} · ${S.mastery[x]}%</button>`).join('')}</div>
+  <div class="card flat"><div class="row sp"><b>${esc(TOPICS[t].n)} mastery</b><span class="mono">${m}%</span></div>${bar(m)}<div class="row" style="margin-top:10px">${steps.map((s,i)=>pill((i+1)+'. '+s,i===si?'brand':'')).join('')}</div></div>
+  ${body}`;
+};
+A.adStart=()=>{ad.phase='practice';ad.i=0;ad.right=0;ad.streak=0;ad.fb=null;ad.startM=S.mastery[ad.topic];ad.q=genQ(ad.topic,ad.level);render();};
+F.adans=f=>{
+  const ok=checkAns(ad.q,$('#adin').value);let note='';
+  applyResult(ad.topic,ok);
+  if(ok){ad.right++;ad.streak++;addPoints(10);if(ad.streak>=2&&ad.level<3){ad.level++;ad.streak=0;note='Level up. The next question is harder.';}}
+  else{ad.streak=0;if(ad.level>1){ad.level--;note='Stepping back to level '+ad.level+' with a simpler question.';}}
+  ad.fb={ok,note};save();render();
+};
+A.adNext=()=>{ad.i++;ad.fb=null;
+  if(ad.i>=ad.total){ad.phase='done';touchStudy();if(S.offline)S.sync++;award();}else ad.q=genQ(ad.topic,ad.level);render();};
+A.adAgain=()=>{const t=ad.topic;const lv=ad.level;adInit(t);ad.level=lv;ad.phase='learn';render();};
+
+/* ================= STUDENT: REWARDS ================= */
+V.student.rewards=()=>{
+  const rows=CLASS.map((c,i)=>({n:c.name,p:i===ME?S.points:c.pts,me:i===ME})).sort((a,b)=>b.p-a.p);
+  const myRank=rows.findIndex(r=>r.me)+1;const top=rows.slice(0,8);if(myRank>8)top.push(rows[myRank-1]);
+  const earned=BADGES.filter(b=>S.badges[b.id]).length;
+  return `<div class="row sp"><div><h2>Rewards</h2><p class="muted">Earn points for studying. Badges unlock automatically.</p></div>
+    <div class="row"><span class="pill brand mono">${S.points} points</span><span class="pill warn mono">${S.streak}-day streak</span><span class="pill mono">Rank ${myRank} of ${CLASS.length}</span></div></div>
+  <div class="card"><h3>Badges and certificates (${earned} of ${BADGES.length})</h3><div class="grid">${BADGES.map(b=>{const got=S.badges[b.id];
+    return `<div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div class="medal ${got?'':'lock'}">${b.code}</div><div class="stack" style="gap:4px"><b>${esc(b.name)}</b><small>${got?'Earned '+esc(got)+' · +'+b.pts+' points':'Progress: '+esc(b.prog())}</small>${got?`<div><button class="btn sec sm" data-act="cert" data-id="${b.id}">View certificate</button></div>`:''}</div></div>`;}).join('')}</div></div>
+  <div class="card"><h3>Class ranking</h3><div class="scroll"><table><thead><tr><th>Rank</th><th>Student</th><th>Points</th></tr></thead><tbody>
+    ${top.map(r=>`<tr style="${r.me?'background:var(--brand-soft);font-weight:600':''}"><td>${rows.indexOf(r)+1}</td><td>${esc(r.n)}${r.me?' (you)':''}</td><td>${r.p}</td></tr>`).join('')}</tbody></table></div></div>`;
+};
+A.cert=d=>{const b=BADGES.find(x=>x.id===d.id);openModal(`<div class="cert"><small>GREENFIELD COLLEGE · SS2A (SAMPLE SCHOOL)</small><h2 style="margin-top:8px">Certificate of Achievement</h2><p>This certificate is awarded to</p><div class="nm">${esc(CLASS[ME].name)}</div><p>for earning the badge</p><h3 style="font-size:1.3rem">${esc(b.name)}</h3><p class="muted" style="margin-top:12px">Awarded on ${esc(S.badges[b.id])}</p></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-act="close">Close</button></div>`);};
+
+/* ================= STUDENT: LIBRARY ================= */
+let lf='All';const dlp={};
+const libItems=()=>LIB.concat(S.uploads.filter(u=>u.kind==='Notes').map(u=>({id:u.id,type:'Teacher notes',title:u.title,mb:2,blurb:u.subj+' notes uploaded by your teacher.'})));
+V.student.library=()=>{
+  const items=libItems();const types=['All'].concat([...new Set(items.map(i=>i.type))]);
+  const used=items.filter(i=>S.downloads[i.id]).reduce((a,b)=>a+b.mb,0);
+  return `<div class="row sp"><div><h2>Digital library</h2><p class="muted">Download once on school Wi-Fi, then read and watch with no data.</p></div><span class="pill brand mono">${used} MB saved on this device</span></div>
+  <div class="chips">${types.map(t=>`<button class="chip" data-act="lf" data-t="${esc(t)}" aria-pressed="${lf===t}">${esc(t)}</button>`).join('')}</div>
+  <div class="card">${items.filter(i=>lf==='All'||i.type===lf).map(i=>{const got=S.downloads[i.id],p=dlp[i.id];
+    return `<div class="item"><div><b>${esc(i.title)}</b><small>${esc(i.type)} · ${i.mb} MB · ${got?'Available offline':S.offline?'Not downloaded':'Online only'}</small></div>
+    <div class="row">${p!==undefined?pill('Downloading '+p+'%','warn'):got?`<button class="btn ghost sm" data-act="rmdl" data-id="${i.id}">Remove</button>`:`<button class="btn sec sm" data-act="dl" data-id="${i.id}">Download</button>`}<button class="btn sm" data-act="openlib" data-id="${i.id}">Open</button></div></div>`;}).join('')}</div>`;
+};
+A.lf=d=>{lf=d.t;render();};
+A.dl=d=>{if(needNet('Downloading'))return;if(dlp[d.id]!==undefined)return;dlp[d.id]=0;render();
+  const iv=setInterval(()=>{if(!S){clearInterval(iv);return;}dlp[d.id]+=25;if(dlp[d.id]>=100){clearInterval(iv);delete dlp[d.id];S.downloads[d.id]=true;award();toast('Saved for offline use');}if(S&&S.tab==='library')render();},300);};
+A.rmdl=d=>{delete S.downloads[d.id];save();render();};
+A.openlib=d=>{const i=libItems().find(x=>x.id===d.id);if(!i)return;
+  if(S.offline&&!S.downloads[i.id]){toast('Not downloaded yet. Connect and download it first.');return;}
+  openModal(`<h3 style="margin-bottom:8px">${esc(i.title)}</h3><p>${esc(i.type)} · ${i.mb} MB ${S.downloads[i.id]?pill('Offline copy','good'):''}</p><p>${esc(i.blurb)}</p>
+   ${i.type==='Video'?'<div class="card flat" style="text-align:center;padding:36px 16px">Video player placeholder. In the full app this plays the downloaded file.</div>':'<div class="card flat">Reader placeholder. In the full app this opens the downloaded pages, with highlighting and notes.</div>'}
+   <div class="row sp" style="margin-top:14px"><button class="btn sec" data-act="readdone" data-id="${i.id}">Mark as read (+5 points)</button><button class="btn" data-act="close">Close</button></div>`);};
+A.readdone=d=>{S.read=S.read||{};if(!S.read[d.id]){S.read[d.id]=1;addPoints(5);touchStudy();award();toast('+5 points');}else toast('Already counted');closeModal();render();};
+
+/* ================= STUDENT: EXAM PREP ================= */
+let ex={board:'WAEC',subj:'Mathematics',n:5,qs:null,sel:{},show:false};
+V.student.exams=()=>{
+  const score=ex.qs?ex.qs.filter((q,i)=>ex.sel[i]===q.a).length:0;
+  return `<div><h2>Past question generator</h2><p class="muted">Original practice questions written in the style of each exam board, with instant answers and explanations. They are not real past papers.</p></div>
+  <div class="card"><div class="field"><label>Exam style</label><div class="chips">${['WAEC','NECO','JAMB'].map(b=>`<button class="chip" data-act="exset" data-k="board" data-v="${b}" aria-pressed="${ex.board===b}">${b}-style</button>`).join('')}</div></div>
+  <div class="field"><label>Subject</label><div class="chips">${Object.keys(SUBJECTS).map(s=>`<button class="chip" data-act="exset" data-k="subj" data-v="${s}" aria-pressed="${ex.subj===s}">${s}</button>`).join('')}</div></div>
+  <div class="field"><label>Number of questions</label><div class="chips">${[5,10].map(n=>`<button class="chip" data-act="exset" data-k="n" data-v="${n}" aria-pressed="${ex.n===n}">${n}</button>`).join('')}</div></div>
+  <button class="btn" data-act="exgen">Generate questions</button></div>
+  ${ex.qs?`<div class="card"><div class="row sp"><h3>${ex.board}-style ${esc(ex.subj)} practice</h3>${ex.show?pill('Score '+score+' / '+ex.qs.length,lvl(100*score/ex.qs.length)):''}</div>
+    ${ex.qs.map((q,i)=>`<div style="margin-top:16px"><b>${i+1}. ${esc(q.q)}</b>${q.o.map((o,oi)=>{const sel=ex.sel[i];const cls=ex.show?(oi===q.a?'ok':sel===oi?'no':''):(sel===oi?'ok':'');return `<button class="opt ${cls}" data-act="expick" data-q="${i}" data-o="${oi}" ${ex.show?'disabled':''}>${'ABCD'[oi]}. ${esc(o)}</button>`;}).join('')}${ex.show?`<p class="muted" style="margin:6px 0 0">${esc(q.e)}</p>`:''}</div>`).join('')}
+    ${ex.show?'':'<div style="margin-top:16px"><button class="btn" data-act="exshow">Check answers</button></div>'}</div>`:''}`;
+};
+A.exset=d=>{ex[d.k]=d.k==='n'?Number(d.v):d.v;render();};
+A.exgen=()=>{const pool=QB.filter(q=>q.s===ex.subj&&q.ty==='mcq');ex.qs=shuffle(pool).slice(0,ex.n);ex.sel={};ex.show=false;if(ex.qs.length<ex.n)toast('Only '+ex.qs.length+' questions available for '+ex.subj+' in this demo.');render();};
+A.expick=d=>{ex.sel[d.q]=Number(d.o);render();};
+A.exshow=()=>{ex.show=true;const c=ex.qs.filter((q,i)=>ex.sel[i]===q.a).length;addPoints(c*5);ex.qs.forEach((q,i)=>applyResult(q.t,ex.sel[i]===q.a));touchStudy();if(S.offline)S.sync++;award();render();};
+
+/* ================= STUDENT: CAREERS ================= */
+let aq=null;
+V.student.careers=()=>{
+  const ints=S.interests;
+  let recs=[];
+  if(ints.length)recs=CAREERS.map(c=>({c,s:c.tags.filter(t=>ints.includes(t)).length})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.c);
+  let apt='';
+  if(aq){const q=APT[aq.i];apt=`<div class="card"><div class="row sp"><h3>Aptitude check</h3><span class="pill">${aq.i+1} of ${APT.length}</span></div><p><b>${esc(q[0])}</b></p>${q[1].map((o,i)=>`<button class="opt" data-act="aptpick" data-o="${i}">${esc(o)}</button>`).join('')}</div>`;}
+  else if(S.apt){const sc=S.apt.scores;const order=[0,1,2,3].sort((a,b)=>sc[b]-sc[a]);const top=order.slice(0,2);
+    const tags=[];top.forEach(i=>APT_TAGS[i].forEach(t=>tags.push(t)));
+    const aptRec=CAREERS.map(c=>({c,s:c.tags.filter(t=>tags.includes(t)).length})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,4).map(x=>x.c);
+    apt=`<div class="card"><div class="row sp"><h3>Your aptitude profile</h3><button class="btn ghost sm" data-act="aptstart">Retake</button></div>
+      ${order.map(i=>`<div style="margin:8px 0"><div class="row sp"><span>${APT_CAT[i]}</span><span class="mono">${Math.round(100*sc[i]/APT.length)}%</span></div>${bar(100*sc[i]/APT.length)}</div>`).join('')}
+      <p class="muted">Strongest: ${top.map(i=>APT_CAT[i]).join(' and ')}. Careers to explore:</p>${aptRec.map(careerCard).join('')}</div>`;}
+  else apt=`<div class="card"><h3>Aptitude check</h3><p class="muted">Six quick questions about how you like to work. There are no wrong answers.</p><button class="btn" data-act="aptstart">Start the check</button></div>`;
+  return `<div><h2>Career guidance</h2><p class="muted">Explore careers, see the school subjects they usually need, and follow a skill pathway. Always confirm current admission requirements with the institution.</p></div>
+  <div class="card"><h3>What interests you?</h3><div class="chips">${INTERESTS.map(i=>`<button class="chip" data-act="int" data-k="${i[0]}" aria-pressed="${ints.includes(i[0])}">${i[1]}</button>`).join('')}</div>
+    ${ints.length?`<div style="margin-top:14px"><b>Matches</b>${recs.map(careerCard).join('')}</div>`:''}</div>${apt}`;
+};
+const careerCard=c=>`<details class="item" style="display:block"><summary style="cursor:pointer"><b style="display:inline">${esc(c.n)}</b> <small>· ${c.subj.map(esc).join(', ')}</small></summary><ol style="margin:8px 0 0;padding-left:20px">${c.path.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></details>`;
+A.int=d=>{const i=S.interests.indexOf(d.k);if(i>=0)S.interests.splice(i,1);else S.interests.push(d.k);save();render();};
+A.aptstart=()=>{aq={i:0,ans:[]};S.apt=null;render();};
+A.aptpick=d=>{aq.ans.push(Number(d.o));aq.i++;if(aq.i>=APT.length){const sc=[0,0,0,0];aq.ans.forEach(a=>sc[a]++);S.apt={scores:sc};aq=null;touchStudy();award();save();}render();};
+
+/* ================= STUDENT: GROUPS ================= */
+let gopen=null;
+const nowHM=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+V.student.groups=()=>{
+  if(gopen){const g=GROUPS.find(x=>x.id===gopen);const msgs=g.seed.map(m=>({w:m[0],t:m[1],m:m[2]})).concat(S.msgs[g.id]||[]);
+    return `<div class="row sp"><div><h2>${esc(g.name)}</h2><p class="muted">${esc(g.about)} · ${g.members+(S.joined[g.id]?1:0)} members</p></div><button class="btn sec" data-act="gback">All groups</button></div>
+    <div class="card"><div class="chat" id="gchat">${msgs.map(m=>`<div class="msg ${m.w==='You'?'me':'bot'}"><small style="color:inherit;opacity:.75">${esc(m.w)} · ${esc(m.m)}</small><br>${esc(m.t)}</div>`).join('')}</div>
+    ${S.joined[g.id]?`<form data-form="gmsg" class="row" style="flex-wrap:nowrap;margin-top:12px"><input type="text" id="gin" placeholder="Message the group" autocomplete="off" aria-label="Message"><button class="btn" type="submit">Send</button></form>
+      <div style="margin-top:10px"><button class="btn sec sm" data-act="gshare">Share my highlights from Page ${S.notePage+1}</button></div>`:'<p class="muted" style="margin-top:12px">Join this group to post messages.</p>'}</div>`;}
+  return `<div><h2>Study groups</h2><p class="muted">Share notes and talk through assignments with classmates. Teachers can moderate every group.</p></div>
+  <div class="grid">${GROUPS.map(g=>`<div class="card"><h3>${esc(g.name)}</h3><p class="muted">${esc(g.about)}</p><p><small>${g.members+(S.joined[g.id]?1:0)} members</small></p>
+    <div class="row"><button class="btn" data-act="gopen" data-id="${g.id}">Open chat</button><button class="btn sec" data-act="gjoin" data-id="${g.id}">${S.joined[g.id]?'Leave':'Join'}</button></div></div>`).join('')}</div>`;
+};
+H.groups=()=>{const c=$('#gchat');if(c)c.scrollTop=c.scrollHeight;};
+A.gopen=d=>{gopen=d.id;render();};A.gback=()=>{gopen=null;render();};
+A.gjoin=d=>{S.joined[d.id]=!S.joined[d.id];save();render();};
+function gpost(t){S.msgs[gopen]=(S.msgs[gopen]||[]).concat([{w:'You',t,m:nowHM()}]);if(S.offline){S.sync++;toast('Saved. It will send when you are back online.');}touchStudy();save();render();}
+F.gmsg=f=>{const v=$('#gin').value.trim();if(v)gpost(v);};
+A.gshare=()=>{const h=S.hl['p'+S.notePage]||{};const n=Object.keys(h).length;gpost(n?`Shared ${n} highlight${n===1?'':'s'} from Biology notes, page ${S.notePage+1}: ${NOTES[S.notePage].t}.`:`Shared Biology notes, page ${S.notePage+1}: ${NOTES[S.notePage].t}.`);};
+
+boot();
+</script>
